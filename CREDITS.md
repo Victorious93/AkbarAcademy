@@ -11,6 +11,7 @@ and on the app's **Sources** screen.
 |---|---|---|---|
 | [adhan-kotlin](https://github.com/batoulapps/adhan-kotlin) (`com.batoulapps.adhan:adhan2`) | Batoul Apps | MIT | Prayer times and Qibla direction |
 | [kotlinx-datetime](https://github.com/Kotlin/kotlinx-datetime) (pulled in by adhan-kotlin) | JetBrains | Apache 2.0 | Date math inside adhan-kotlin |
+| [kotlinx-serialization-json](https://github.com/Kotlin/kotlinx.serialization) | JetBrains | Apache 2.0 | Reads the lesson files |
 | Kotlin standard library | JetBrains | Apache 2.0 | Language runtime |
 | Jetpack Compose, Material 3, AndroidX Core/Activity/Lifecycle, DataStore, Core SplashScreen | Google / AOSP | Apache 2.0 | User interface and local settings |
 | IANA time zone database (via the phone's java.time) | IANA | Public domain | List of time zones to pick from; no bundled lookup library |
@@ -39,6 +40,13 @@ except al-Fatiha and at-Tawbah is part of the same line as the ayah. The app sho
 rest of the ayah under its number. The file is not edited. [Certain] In surahs 95 and 97, Tanzil's copy of that
 Bismillah has an extra shadda on the first letter (ba). The heading shows the normal Bismillah from al-Fatiha, and the
 file is left as Tanzil published it. We have not contacted Tanzil about it.
+
+## Arabic lessons (Learn tab)
+
+The lessons and quizzes in `app/src/main/assets/learn/` were **written in-house by Victorious**. No course material was copied.
+They are drafts, waiting for a qualified teacher (see `docs/CONTENT_REVIEW.md`). There are no audio recordings.
+Example ayahs are read from the bundled Tanzil text, unchanged, and shown in the Amiri Quran font (OFL, listed above).
+The lessons are parsed with kotlinx-serialization-json (JetBrains, Apache 2.0).
 
 ## Sounds
 

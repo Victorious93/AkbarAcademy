@@ -1,0 +1,406 @@
+{
+  "id": 1,
+  "title": "The Letters",
+  "summary": "The 28 letters of the Arabic alphabet, their names, and how they change shape inside a word.",
+  "status": "Draft, teacher review pending",
+  "intro": [
+    "Arabic is written from right to left. There are 28 letters, and nearly all of them are consonants. Some teachers also count the hamza (ء) as its own letter; it is taught with the sounds in Unit 2.",
+    "Most letters change shape depending on where they sit in a word: alone (isolated), at the start (initial), in the middle (medial) or at the end (ending). The long dash (ـ) in the pictures shows where the letter joins its neighbour.",
+    "Six letters never join to the letter after them: ا د ذ ر ز و. After one of these, the next letter starts fresh, in its initial or isolated shape.",
+    "In the names below, a capital first letter (Haa, Saad, Daad, Taa, Zaa) marks the heavier or deeper letter, so it is not confused with its lighter twin (haa, seen, daal, taa, zaay or dhaal)."
+  ],
+  "letters": [
+    {
+      "order": 1,
+      "char": "ا",
+      "name": "ألف",
+      "transliteration": "alif",
+      "sound": "Not a consonant here: it stretches the sound \"aa\" after a fatha. At the start of a word it is the seat of a hamza.",
+      "forms": {
+        "isolated": "ا",
+        "initial": "ا",
+        "medial": "ـا",
+        "ending": "ـا"
+      },
+      "joinsForward": false
+    },
+    {
+      "order": 2,
+      "char": "ب",
+      "name": "باء",
+      "transliteration": "baa",
+      "sound": "Like \"b\" in \"bat\".",
+      "forms": {
+        "isolated": "ب",
+        "initial": "بـ",
+        "medial": "ـبـ",
+        "ending": "ـب"
+      },
+      "joinsForward": true
+    },
+    {
+      "order": 3,
+      "char": "ت",
+      "name": "تاء",
+      "transliteration": "taa",
+      "sound": "Like \"t\" in \"tin\", with the tongue tip touching just behind the upper front teeth.",
+      "forms": {
+        "isolated": "ت",
+        "initial": "تـ",
+        "medial": "ـتـ",
+        "ending": "ـت"
+      },
+      "joinsForward": true
+    },
+    {
+      "order": 4,
+      "char": "ث",
+      "name": "ثاء",
+      "transliteration": "thaa",
+      "sound": "Like \"th\" in \"think\". The tongue tip touches the edge of the upper front teeth.",
+      "forms": {
+        "isolated": "ث",
+        "initial": "ثـ",
+        "medial": "ـثـ",
+        "ending": "ـث"
+      },
+      "joinsForward": true
+    },
+    {
+      "order": 5,
+      "char": "ج",
+      "name": "جيم",
+      "transliteration": "jeem",
+      "sound": "Like \"j\" in \"jam\".",
+      "forms": {
+        "isolated": "ج",
+        "initial": "جـ",
+        "medial": "ـجـ",
+        "ending": "ـج"
+      },
+      "joinsForward": true
+    },
+    {
+      "order": 6,
+      "char": "ح",
+      "name": "حاء",
+      "transliteration": "Haa",
+      "sound": "A breathy sound from the middle of the throat, tighter than English \"h\". Like breathing on a cold glass to fog it.",
+      "forms": {
+        "isolated": "ح",
+        "initial": "حـ",
+        "medial": "ـحـ",
+        "ending": "ـح"
+      },
+      "joinsForward": true
+    },
+    {
+      "order": 7,
+      "char": "خ",
+      "name": "خاء",
+      "transliteration": "khaa",
+      "sound": "Like \"ch\" in Scottish \"loch\": a rough, airy sound from the back of the throat.",
+      "forms": {
+        "isolated": "خ",
+        "initial": "خـ",
+        "medial": "ـخـ",
+        "ending": "ـخ"
+      },
+      "joinsForward": true
+    },
+    {
+      "order": 8,
+      "char": "د",
+      "name": "دال",
+      "transliteration": "daal",
+      "sound": "Like \"d\" in \"dog\".",
+      "forms": {
+        "isolated": "د",
+        "initial": "د",
+        "medial": "ـد",
+        "ending": "ـد"
+      },
+      "joinsForward": false
+    },
+    {
+      "order": 9,
+      "char": "ذ",
+      "name": "ذال",
+      "transliteration": "dhaal",
+      "sound": "Like \"th\" in \"this\".",
+      "forms": {
+        "isolated": "ذ",
+        "initial": "ذ",
+        "medial": "ـذ",
+        "ending": "ـذ"
+      },
+      "joinsForward": false
+    },
+    {
+      "order": 10,
+      "char": "ر",
+      "name": "راء",
+      "transliteration": "raa",
+      "sound": "A rolled or tapped \"r\", the tongue tip flicks the roof of the mouth.",
+      "forms": {
+        "isolated": "ر",
+        "initial": "ر",
+        "medial": "ـر",
+        "ending": "ـر"
+      },
+      "joinsForward": false
+    },
+    {
+      "order": 11,
+      "char": "ز",
+      "name": "زاي",
+      "transliteration": "zaay",
+      "sound": "Like \"z\" in \"zoo\".",
+      "forms": {
+        "isolated": "ز",
+        "initial": "ز",
+        "medial": "ـز",
+        "ending": "ـز"
+      },
+      "joinsForward": false
+    },
+    {
+      "order": 12,
+      "char": "س",
+      "name": "سين",
+      "transliteration": "seen",
+      "sound": "Like \"s\" in \"sit\".",
+      "forms": {
+        "isolated": "س",
+        "initial": "سـ",
+        "medial": "ـسـ",
+        "ending": "ـس"
+      },
+      "joinsForward": true
+    },
+    {
+      "order": 13,
+      "char": "ش",
+      "name": "شين",
+      "transliteration": "sheen",
+      "sound": "Like \"sh\" in \"ship\".",
+      "forms": {
+        "isolated": "ش",
+        "initial": "شـ",
+        "medial": "ـشـ",
+        "ending": "ـش"
+      },
+      "joinsForward": true
+    },
+    {
+      "order": 14,
+      "char": "ص",
+      "name": "صاد",
+      "transliteration": "Saad",
+      "sound": "A heavy \"s\": the mouth is fuller and the back of the tongue is raised.",
+      "forms": {
+        "isolated": "ص",
+        "initial": "صـ",
+        "medial": "ـصـ",
+        "ending": "ـص"
+      },
+      "joinsForward": true
+    },
+    {
+      "order": 15,
+      "char": "ض",
+      "name": "ضاد",
+      "transliteration": "Daad",
+      "sound": "A heavy \"d\"-like sound, made with the side of the tongue. The mouth is full.",
+      "forms": {
+        "isolated": "ض",
+        "initial": "ضـ",
+        "medial": "ـضـ",
+        "ending": "ـض"
+      },
+      "joinsForward": true
+    },
+    {
+      "order": 16,
+      "char": "ط",
+      "name": "طاء",
+      "transliteration": "Taa",
+      "sound": "A heavy \"t\": the mouth is fuller than for ت.",
+      "forms": {
+        "isolated": "ط",
+        "initial": "طـ",
+        "medial": "ـطـ",
+        "ending": "ـط"
+      },
+      "joinsForward": true
+    },
+    {
+      "order": 17,
+      "char": "ظ",
+      "name": "ظاء",
+      "transliteration": "Zaa",
+      "sound": "A heavy \"th\" as in \"this\": the mouth is fuller than for ذ.",
+      "forms": {
+        "isolated": "ظ",
+        "initial": "ظـ",
+        "medial": "ـظـ",
+        "ending": "ـظ"
+      },
+      "joinsForward": true
+    },
+    {
+      "order": 18,
+      "char": "ع",
+      "name": "عين",
+      "transliteration": "ayn",
+      "sound": "A deep, voiced squeeze in the middle of the throat. English has no matching sound.",
+      "forms": {
+        "isolated": "ع",
+        "initial": "عـ",
+        "medial": "ـعـ",
+        "ending": "ـع"
+      },
+      "joinsForward": true
+    },
+    {
+      "order": 19,
+      "char": "غ",
+      "name": "غين",
+      "transliteration": "ghayn",
+      "sound": "A voiced, gargling sound from the back of the throat, a little like the French \"r\".",
+      "forms": {
+        "isolated": "غ",
+        "initial": "غـ",
+        "medial": "ـغـ",
+        "ending": "ـغ"
+      },
+      "joinsForward": true
+    },
+    {
+      "order": 20,
+      "char": "ف",
+      "name": "فاء",
+      "transliteration": "faa",
+      "sound": "Like \"f\" in \"fan\".",
+      "forms": {
+        "isolated": "ف",
+        "initial": "فـ",
+        "medial": "ـفـ",
+        "ending": "ـف"
+      },
+      "joinsForward": true
+    },
+    {
+      "order": 21,
+      "char": "ق",
+      "name": "قاف",
+      "transliteration": "qaaf",
+      "sound": "A deep \"k\" made at the very back of the tongue. The mouth is full.",
+      "forms": {
+        "isolated": "ق",
+        "initial": "قـ",
+        "medial": "ـقـ",
+        "ending": "ـق"
+      },
+      "joinsForward": true
+    },
+    {
+      "order": 22,
+      "char": "ك",
+      "name": "كاف",
+      "transliteration": "kaaf",
+      "sound": "Like \"k\" in \"kit\".",
+      "forms": {
+        "isolated": "ك",
+        "initial": "كـ",
+        "medial": "ـكـ",
+        "ending": "ـك"
+      },
+      "joinsForward": true
+    },
+    {
+      "order": 23,
+      "char": "ل",
+      "name": "لام",
+      "transliteration": "laam",
+      "sound": "Like \"l\" in \"lamp\".",
+      "forms": {
+        "isolated": "ل",
+        "initial": "لـ",
+        "medial": "ـلـ",
+        "ending": "ـل"
+      },
+      "joinsForward": true
+    },
+    {
+      "order": 24,
+      "char": "م",
+      "name": "ميم",
+      "transliteration": "meem",
+      "sound": "Like \"m\" in \"man\".",
+      "forms": {
+        "isolated": "م",
+        "initial": "مـ",
+        "medial": "ـمـ",
+        "ending": "ـم"
+      },
+      "joinsForward": true
+    },
+    {
+      "order": 25,
+      "char": "ن",
+      "name": "نون",
+      "transliteration": "noon",
+      "sound": "Like \"n\" in \"net\".",
+      "forms": {
+        "isolated": "ن",
+        "initial": "نـ",
+        "medial": "ـنـ",
+        "ending": "ـن"
+      },
+      "joinsForward": true
+    },
+    {
+      "order": 26,
+      "char": "ه",
+      "name": "هاء",
+      "transliteration": "haa",
+      "sound": "A light breath, like \"h\" in \"hat\".",
+      "forms": {
+        "isolated": "ه",
+        "initial": "هـ",
+        "medial": "ـهـ",
+        "ending": "ـه"
+      },
+      "joinsForward": true
+    },
+    {
+      "order": 27,
+      "char": "و",
+      "name": "واو",
+      "transliteration": "waaw",
+      "sound": "As a consonant, like \"w\" in \"we\". It also makes the long \"uu\".",
+      "forms": {
+        "isolated": "و",
+        "initial": "و",
+        "medial": "ـو",
+        "ending": "ـو"
+      },
+      "joinsForward": false
+    },
+    {
+      "order": 28,
+      "char": "ي",
+      "name": "ياء",
+      "transliteration": "yaa",
+      "sound": "As a consonant, like \"y\" in \"yes\". It also makes the long \"ii\".",
+      "forms": {
+        "isolated": "ي",
+        "initial": "يـ",
+        "medial": "ـيـ",
+        "ending": "ـي"
+      },
+      "joinsForward": true
+    }
+  ]
+}

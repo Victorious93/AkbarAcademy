@@ -81,6 +81,13 @@ private val credits = listOf(
         "https://tanzil.net/trans/",
     ),
     Credit(
+        "Arabic lessons (Learn tab)",
+        "The letters, sounds, marks and first-words lessons and their quizzes were written in-house by Victorious. " +
+            "No course material was copied. They are drafts: a qualified teacher has not reviewed them yet. " +
+            "There are no audio recordings. Example ayahs are read from the Tanzil text above, unchanged.",
+        null,
+    ),
+    Credit(
         "Arabic font: Amiri Quran",
         "Copyright 2010-2022 The Amiri Project Authors. SIL Open Font License 1.1. Used unchanged.",
         "https://github.com/aliftype/amiri",
