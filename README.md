@@ -32,11 +32,12 @@ and a qualified Maliki teacher has reviewed the fiqh lessons.
 - **Location:** from the phone (with permission) or typed in by hand. Saved only on the phone (DataStore).
 - **Hijri date:** calculated (Umm al-Qura tables). It can differ by a day from local moon sighting, so there is a ±2 day adjustment.
 - **Qibla:** bearing from true north plus a live compass.
+- **Quran:** all 114 surahs offline. Tanzil Hafs (Uthmani) text, unchanged, with Pickthall's English under each ayah on request. Adjustable text size (Amiri Quran font), and it remembers where you stopped.
 - **Sources:** credits for every library and text.
 - **Look:** approved app icon (adaptive icon plus legacy and round icons) and the Medina splash screen.
 - **Adhan alerts:** a notification at each prayer time (exact alarms), with an on/off switch per time. All five prayers on, sunrise off. Uses the phone's notification sound; no adhan recording is bundled. They are set again after a reboot, clock change or time zone change.
 - **Time zone:** for a place typed in by hand, pick its time zone from the phone's own list (works offline).
-- **Not yet:** Quran reader, Arabic lessons, Ibn Ashir chapters, downloads.
+- **Not yet:** reciter audio, Arabic lessons, Ibn Ashir chapters, downloads.
 
 ## Principles
 

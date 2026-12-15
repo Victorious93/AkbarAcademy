@@ -12,11 +12,18 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
+import com.victorious.akbaracademy.quran.QuranAssets
 import com.victorious.akbaracademy.ui.theme.Cyan
 import com.victorious.akbaracademy.ui.theme.NeonGreen
 import com.victorious.akbaracademy.ui.theme.TextBright
@@ -53,22 +60,39 @@ private val credits = listOf(
         "https://developer.android.com/jetpack",
     ),
     Credit(
-        "Quran text (coming later)",
-        "The Hafs Quran text will come from the Tanzil Project, used unchanged under CC BY 3.0, " +
-            "with full credit and a link to tanzil.net. It is not in the app yet.",
+        "Quran text: Tanzil Project",
+        "Hafs, Uthmani text, Tanzil version 1.1. Copyright (C) 2007-2026 Tanzil Project. Creative Commons " +
+            "Attribution 3.0. Used exactly as published, never changed. Tanzil asks that a link to tanzil.net is " +
+            "shown so you can keep track of changes. Full Tanzil notice below.",
         "https://tanzil.net",
     ),
     Credit(
-        "English translation (coming later)",
-        "Marmaduke Pickthall's English translation is planned. Its full credit and license note will appear here " +
-            "when the Quran reader is added. It is not in the app yet.",
-        null,
+        "Surah names and details",
+        "Surah names, ayah counts and Meccan/Medinan labels come from the Tanzil quran-data.xml metadata " +
+            "(CC BY, Tanzil).",
+        "https://tanzil.net/docs/quran_metadata",
+    ),
+    Credit(
+        "English translation: Pickthall",
+        "The Meaning of the Glorious Koran by Marmaduke Pickthall (1930), as supplied by Tanzil (en.pickthall, " +
+            "last updated Sep 4, 2010). Pickthall died in 1936, so the translation is old and out of copyright in " +
+            "most countries [Likely]. Tanzil says its translations are for non-commercial use. " +
+            "A translation is not the Quran itself: it is only an aid to understanding.",
+        "https://tanzil.net/trans/",
+    ),
+    Credit(
+        "Arabic font: Amiri Quran",
+        "Copyright 2010-2022 The Amiri Project Authors. SIL Open Font License 1.1. Used unchanged.",
+        "https://github.com/aliftype/amiri",
     ),
 )
 
 @Composable
 fun SourcesScreen() {
     val uri = LocalUriHandler.current
+    val context = LocalContext.current
+    var notice by remember { mutableStateOf(emptyList<String>()) }
+    LaunchedEffect(Unit) { notice = runCatching { QuranAssets.tanzilNotice(context) }.getOrDefault(emptyList()) }
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -93,6 +117,12 @@ fun SourcesScreen() {
                         modifier = Modifier.clickable { runCatching { uri.openUri(link) } },
                     )
                 }
+            }
+        }
+        if (notice.isNotEmpty()) {
+            NightCard {
+                SectionTitle("Tanzil Quran text notice")
+                Text(notice.joinToString("\n"), color = Muted, style = MaterialTheme.typography.bodySmall)
             }
         }
         NightCard {

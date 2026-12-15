@@ -16,6 +16,30 @@ and on the app's **Sources** screen.
 | IANA time zone database (via the phone's java.time) | IANA | Public domain | List of time zones to pick from; no bundled lookup library |
 | java.time `HijrahDate` (Umm al-Qura calendar tables) | Part of the Android platform | Platform | Calculated Hijri date |
 
+## Quran text, translation, font and metadata
+
+All files are in `app/src/main/assets/quran/`. They are **bundled exactly as downloaded** (a unit test checks their
+SHA-256 so they cannot be changed by accident). The app only reads them.
+
+| Piece | Exact edition and source | License | Notes |
+|---|---|---|---|
+| Quran text, Hafs, Uthmani | Tanzil Quran Text (Uthmani), **Version 1.1** (published Feb 2021), "Text (with aya numbers)" format, options: pause marks on, sajdah signs on, tatweel below superscript alefs on, rub-el-hizb signs off. Downloaded **Dec 14, 2026 (7:45 PM EST)** from `https://tanzil.net/pub/download/index.php?quranType=uthmani&outType=txt-2&marks=true&sajdah=true&tatweel=true&agree=true` (the form at https://tanzil.net/download/). File: `quran-uthmani.txt`, SHA-256 `6933e133dd56db778c801bf738848454e43648105a151e8d84d86a7cae39ec5f`. | Creative Commons Attribution 3.0. Terms: https://tanzil.net/docs/text_license | Copyright (C) 2007-2026 Tanzil Project. The required copyright notice stays at the top of the file and is shown in the app (Sources screen). The text is not changed. The app links to https://tanzil.net as the terms ask. |
+| Quran metadata (surah names, ayah counts, Meccan/Medinan) | Tanzil `quran-data.xml` (metadata version 1.0, "(C) 2008-2009 Tanzil.info", license field "cc-by"), from `https://tanzil.net/res/text/metadata/quran-data.xml`, downloaded Dec 14, 2026. File: `quran-data.xml`, SHA-256 `8867c1d88191472adec9db694b3cd9f135b1a2ef580574d32cf888dcb22c5c7a`. | CC BY (Tanzil) | Credited here and in the app. |
+| English translation: Pickthall | "The Meaning of the Glorious Koran", Mohammed Marmaduke William Pickthall (1930), as supplied by Tanzil: ID `en.pickthall`, last update **Sep 4, 2010** (per the file header), "Text (with aya numbers)" format. Downloaded Dec 14, 2026 from `https://tanzil.net/trans/?transID=en.pickthall&type=txt-2` (list: https://tanzil.net/trans/). File: `en.pickthall.txt`, SHA-256 `4aabbfa9d96796f5a6b0217d2c39dce1a3084f772bf6f2650e37082a774e3cc7`. | See status below | No other English translation is in the app. |
+| Arabic font: Amiri Quran | Version 1.003, from the Google Fonts repository: `https://github.com/google/fonts/tree/main/ofl/amiriquran` (upstream https://github.com/aliftype/amiri). File: `app/src/main/res/font/amiri_quran.ttf`, unchanged. Licence text: `third_party/amiri-quran/OFL.txt`. | SIL Open Font License 1.1 | Copyright 2010-2022 The Amiri Project Authors. Checked: it has a glyph for every character used in the Tanzil text (70 distinct characters). |
+
+**Pickthall status.** [Likely] The translation is in the public domain: Pickthall died in 1936 and the book was first
+published in 1930. [Certain] Tanzil's translations page says its translations are "for non-commercial purposes only"
+and "cannot guarantee their authenticity and/or accuracy", and asks for a link back to https://tanzil.net/trans/ if more
+than three translations are used (we use one). This is a free private test build, so that fits. Before any public
+release, this should be checked again, and Tanzil's non-commercial note respected.
+
+**A note on the Tanzil text.** [Certain] In Tanzil version 1.1, the Bismillah written in front of ayah 1 of every surah
+except al-Fatiha and at-Tawbah is part of the same line as the ayah. The app shows it once as a heading and shows the
+rest of the ayah under its number. The file is not edited. [Certain] In surahs 95 and 97, Tanzil's copy of that
+Bismillah has an extra shadda on the first letter (ba). The heading shows the normal Bismillah from al-Fatiha, and the
+file is left as Tanzil published it. We have not contacted Tanzil about it.
+
 ## Sounds
 
 Adhan alerts use the phone's own notification sound. **No adhan recording is bundled.** A recording will only be
@@ -29,10 +53,7 @@ Medina mosque outline) are Akbar Academy's own approved artwork, owned by Victor
 
 ## Planned, not in the app yet
 
-| Piece | License | Notes |
-|---|---|---|
-| Tanzil Quran text (Hafs) | CC BY 3.0 | Will be used unchanged, credited, with a link to https://tanzil.net |
-| Pickthall English translation | To be confirmed before it is added | Credit and license note will be added with the Quran reader |
+Reciter audio (licensing still being checked), Warsh text, Muwatta, Ibn Ashir text, Quranic Arabic lesson material.
 
 ## Not allowed in this repo
 
