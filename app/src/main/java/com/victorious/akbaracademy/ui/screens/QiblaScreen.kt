@@ -44,7 +44,6 @@ import com.victorious.akbaracademy.ui.theme.TextBright
 import com.victorious.akbaracademy.ui.theme.Muted
 import com.victorious.akbaracademy.ui.theme.Night
 import com.victorious.akbaracademy.ui.theme.NightLine
-import com.victorious.akbaracademy.ui.theme.Pink
 import java.util.Locale
 import kotlin.math.abs
 
@@ -127,7 +126,7 @@ fun QiblaScreen(settings: AppSettings, onSetLocation: () -> Unit) {
                 drawPath(p, if (facing) Cyan else NeonGreen)
                 val k = r * 0.12f
                 drawRect(Night, topLeft = Offset(c.x - k / 2, c.y - r * 0.9f - k / 2), size = Size(k, k))
-                drawRect(Pink, topLeft = Offset(c.x - k / 2, c.y - r * 0.9f - k / 2), size = Size(k, k), style = Stroke(2.dp.toPx()))
+                drawRect(Cyan, topLeft = Offset(c.x - k / 2, c.y - r * 0.9f - k / 2), size = Size(k, k), style = Stroke(2.dp.toPx()))
             }
             drawCircle(NeonGreen, radius = 6.dp.toPx(), center = c)
         }
@@ -152,7 +151,7 @@ fun QiblaScreen(settings: AppSettings, onSetLocation: () -> Unit) {
                 Spacer(Modifier.height(6.dp))
                 Text(
                     "Compass accuracy is low. Move the phone in a figure 8 and keep away from metal and magnets.",
-                    color = Pink,
+                    color = Cyan,
                     style = MaterialTheme.typography.bodySmall,
                 )
             }

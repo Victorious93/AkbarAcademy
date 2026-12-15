@@ -37,7 +37,6 @@ import com.victorious.akbaracademy.ui.theme.NeonGreen
 import com.victorious.akbaracademy.ui.theme.TextBright
 import com.victorious.akbaracademy.ui.theme.Muted
 import com.victorious.akbaracademy.ui.theme.Night
-import com.victorious.akbaracademy.ui.theme.Pink
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
@@ -72,7 +71,7 @@ fun HomeScreen(settings: AppSettings, onSetLocation: () -> Unit) {
         NightCard {
             Text(today.format(dateFormat), color = TextBright, style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(6.dp))
-            Text(hijri.arabic, color = Pink, style = MaterialTheme.typography.titleLarge)
+            Text(hijri.arabic, color = Cyan, style = MaterialTheme.typography.titleLarge)
             Text(hijri.english, color = Cyan, style = MaterialTheme.typography.bodyLarge)
             Spacer(Modifier.height(6.dp))
             Text(

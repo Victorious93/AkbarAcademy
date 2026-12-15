@@ -15,7 +15,7 @@ and on the app's **Sources** screen.
 | Jetpack Compose, Material 3, AndroidX Core/Activity/Lifecycle, DataStore | Google / AOSP | Apache 2.0 | User interface and local settings |
 | java.time `HijrahDate` (Umm al-Qura calendar tables) | Part of the Android platform | Platform | Calculated Hijri date |
 
-The launcher icon (crescent and star) is a simple placeholder drawn in-house. It will be replaced by the final logo art.
+The launcher icon (green crescent, blue star) is a simple placeholder drawn in-house. It will be replaced by the final logo art.
 
 ## Planned, not in the app yet
 

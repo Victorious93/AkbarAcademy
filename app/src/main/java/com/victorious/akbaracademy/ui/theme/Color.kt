@@ -3,7 +3,7 @@ package com.victorious.akbaracademy.ui.theme
 import androidx.compose.ui.graphics.Color
 
 // All app colors live here, so the theme is easy to change in one place.
-// Fleet neon scheme: night background, neon green (main accent), cyan, pink. Never white backgrounds.
+// Neon scheme, green and blue only: night background, neon green (main accent), cyan-blue. No pink, no gold, never white backgrounds.
 
 /** App background. */
 val Night = Color(0xFF0B0F1A)
@@ -17,11 +17,9 @@ val NightLine = Color(0xFF25304A)
 /** Main accent (primary). */
 val NeonGreen = Color(0xFF00FF9C)
 
-/** Second accent (secondary). */
+/** Second accent (secondary), cyan-blue. */
 val Cyan = Color(0xFF00E5FF)
 
-/** Third accent (tertiary), used for warnings and small highlights. */
-val Pink = Color(0xFFFF2BD6)
 
 /** Main text on the night background. */
 val TextBright = Color(0xFFE6F1F5)

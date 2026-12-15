@@ -18,7 +18,7 @@ and a qualified Maliki teacher has reviewed the fiqh lessons.
 ## Principles
 
 - Kotlin + Jetpack Compose, offline-first. No accounts, ads, or tracking. The app has no internet permission.
-- Dark neon theme only (background #0B0F1A, neon green #00FF9C, cyan #00E5FF, pink #FF2BD6). Never white backgrounds.
+- Dark neon theme only (background #0B0F1A, neon green #00FF9C as the main accent, cyan-blue #00E5FF as the second accent). Never white backgrounds.
   All colors live in `app/src/main/java/com/victorious/akbaracademy/ui/theme/Color.kt`.
 - Never ship uncleared copyrighted texts. Never invent rulings or hadith. Every ruling shows its source. No AI-generated fiqh.
 
