@@ -31,6 +31,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.victorious.akbaracademy.ui.screens.HomeScreen
 import com.victorious.akbaracademy.ui.screens.QiblaScreen
+import com.victorious.akbaracademy.ui.screens.QuranScreen
 import com.victorious.akbaracademy.ui.screens.SettingsScreen
 import com.victorious.akbaracademy.ui.screens.SourcesScreen
 import com.victorious.akbaracademy.ui.theme.Cyan
@@ -41,13 +42,14 @@ import com.victorious.akbaracademy.ui.theme.NightRaised
 
 private enum class Tab(val label: String, val icon: ImageVector) {
     TODAY("Today", Icons.Filled.Home),
+    QURAN("Quran", QuranIcon),
     QIBLA("Qibla", Icons.Filled.Place),
     SETTINGS("Settings", Icons.Filled.Settings),
     SOURCES("Sources", Icons.Filled.Info),
 }
 
 @Composable
-fun AkbarApp(vm: MainViewModel = viewModel()) {
+fun AkbarApp(vm: MainViewModel = viewModel(), quranVm: QuranViewModel = viewModel()) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val message by vm.message.collectAsStateWithLifecycle()
     val locating by vm.locating.collectAsStateWithLifecycle()
@@ -91,6 +93,7 @@ fun AkbarApp(vm: MainViewModel = viewModel()) {
             } else {
                 when (tab) {
                     Tab.TODAY -> HomeScreen(s, onSetLocation = { tab = Tab.SETTINGS })
+                    Tab.QURAN -> QuranScreen(quranVm)
                     Tab.QIBLA -> QiblaScreen(s, onSetLocation = { tab = Tab.SETTINGS })
                     Tab.SETTINGS -> SettingsScreen(s, vm, locating)
                     Tab.SOURCES -> SourcesScreen()
