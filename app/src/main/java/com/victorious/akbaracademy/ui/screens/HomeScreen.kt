@@ -37,7 +37,6 @@ import com.victorious.akbaracademy.ui.theme.NeonGreen
 import com.victorious.akbaracademy.ui.theme.TextBright
 import com.victorious.akbaracademy.ui.theme.Muted
 import com.victorious.akbaracademy.ui.theme.Night
-import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -49,11 +48,12 @@ private val dateFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("EEEE, d
 
 @Composable
 fun HomeScreen(settings: AppSettings, onSetLocation: () -> Unit) {
-    var now by remember { mutableStateOf(ZonedDateTime.now()) }
-    LaunchedEffect(Unit) {
+    val zone = settings.zone
+    var now by remember(zone) { mutableStateOf(ZonedDateTime.now(zone)) }
+    LaunchedEffect(zone) {
         while (true) {
             delay(30_000)
-            now = ZonedDateTime.now()
+            now = ZonedDateTime.now(zone)
         }
     }
     val today = now.toLocalDate()
@@ -95,7 +95,6 @@ fun HomeScreen(settings: AppSettings, onSetLocation: () -> Unit) {
                 ) { Text("Set location") }
             }
         } else {
-            val zone = ZoneId.systemDefault()
             val day = remember(lat, lon, today, settings.method, settings.school) {
                 PrayerCalculator.compute(lat, lon, today, zone, settings.method, settings.school)
             }
@@ -132,7 +131,7 @@ fun HomeScreen(settings: AppSettings, onSetLocation: () -> Unit) {
                     style = MaterialTheme.typography.bodySmall,
                 )
                 Text(
-                    "Times use this phone's time zone. Change method or location in Settings.",
+                    "Time zone: ${zone.id}. Change method, location or time zone in Settings.",
                     color = Muted,
                     style = MaterialTheme.typography.bodySmall,
                 )
@@ -141,7 +140,12 @@ fun HomeScreen(settings: AppSettings, onSetLocation: () -> Unit) {
 
         NightCard {
             SectionTitle("Adhan alerts")
-            Text("Coming soon. Alerts at each prayer time are not built yet.", color = Muted)
+            val on = settings.alertsEnabled.sortedBy { it.ordinal }
+            Text(
+                if (on.isEmpty()) "All alerts are off." else "On for: " + on.joinToString(", ") { it.english },
+                color = TextBright,
+            )
+            Text("Change this in Settings.", color = Muted, style = MaterialTheme.typography.bodySmall)
         }
     }
 }

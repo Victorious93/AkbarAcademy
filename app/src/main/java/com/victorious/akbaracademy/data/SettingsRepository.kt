@@ -8,10 +8,15 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.batoulapps.adhan2.CalculationMethod
 import com.victorious.akbaracademy.prayer.AsrSchool
+import com.victorious.akbaracademy.prayer.AlertPlanner
 import com.victorious.akbaracademy.prayer.PrayerCalculator
+import com.victorious.akbaracademy.prayer.TimeName
+import com.victorious.akbaracademy.prayer.TimeZoneOptions
+import java.time.ZoneId
 import java.io.IOException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -28,8 +33,15 @@ data class AppSettings(
     val method: CalculationMethod = PrayerCalculator.defaultMethod,
     val school: AsrSchool = PrayerCalculator.defaultSchool,
     val hijriOffset: Int = 0,
+    /** Chosen time zone id, or null to use the phone's own time zone. */
+    val timeZoneId: String? = null,
+    /** Which times get an alert. Default: five prayers on, sunrise off. */
+    val alertsEnabled: Set<TimeName> = AlertPlanner.defaultEnabled,
 ) {
     val hasLocation: Boolean get() = latitude != null && longitude != null
+
+    /** The zone used for dates and times on screen and for alerts. */
+    val zone: ZoneId get() = TimeZoneOptions.parse(timeZoneId) ?: ZoneId.systemDefault()
 }
 
 /** Everything is stored on the phone only (DataStore). Nothing is sent anywhere. */
@@ -41,6 +53,8 @@ class SettingsRepository(private val context: Context) {
         val METHOD = stringPreferencesKey("calc_method")
         val SCHOOL = stringPreferencesKey("asr_school")
         val HIJRI_OFFSET = intPreferencesKey("hijri_offset")
+        val TIME_ZONE = stringPreferencesKey("time_zone")
+        val ALERTS = stringSetPreferencesKey("alerts_enabled")
     }
 
     val settings: Flow<AppSettings> = context.dataStore.data
@@ -55,6 +69,11 @@ class SettingsRepository(private val context: Context) {
                 school = p[Keys.SCHOOL]?.let { s -> AsrSchool.entries.firstOrNull { it.name == s } }
                     ?: PrayerCalculator.defaultSchool,
                 hijriOffset = p[Keys.HIJRI_OFFSET] ?: 0,
+                timeZoneId = p[Keys.TIME_ZONE]?.takeIf { TimeZoneOptions.parse(it) != null },
+                alertsEnabled = p[Keys.ALERTS]
+                    ?.mapNotNull { n -> TimeName.entries.firstOrNull { it.name == n } }
+                    ?.toSet()
+                    ?: AlertPlanner.defaultEnabled,
             )
         }
 
@@ -76,5 +95,21 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setHijriOffset(offset: Int) {
         context.dataStore.edit { it[Keys.HIJRI_OFFSET] = offset }
+    }
+
+    /** Pass null to go back to the phone's own time zone. */
+    suspend fun setTimeZone(id: String?) {
+        context.dataStore.edit { if (id == null) it.remove(Keys.TIME_ZONE) else it[Keys.TIME_ZONE] = id }
+    }
+
+    suspend fun setAlertEnabled(name: TimeName, enabled: Boolean) {
+        context.dataStore.edit {
+            val current = it[Keys.ALERTS]
+                ?.mapNotNull { n -> TimeName.entries.firstOrNull { e -> e.name == n } }
+                ?.toSet()
+                ?: AlertPlanner.defaultEnabled
+            val updated = if (enabled) current + name else current - name
+            it[Keys.ALERTS] = updated.map { n -> n.name }.toSet()
+        }
     }
 }

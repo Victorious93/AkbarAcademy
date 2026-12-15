@@ -1,8 +1,13 @@
 package com.victorious.akbaracademy.ui.screens
 
 import android.Manifest
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -24,11 +29,14 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -38,6 +46,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import com.victorious.akbaracademy.alerts.AlertChannel
+import com.victorious.akbaracademy.prayer.TimeName
+import com.victorious.akbaracademy.prayer.TimeZoneOptions
 import com.victorious.akbaracademy.data.AppSettings
 import com.victorious.akbaracademy.data.LocationSource
 import com.victorious.akbaracademy.hijri.HijriCalendar
@@ -204,10 +217,9 @@ fun SettingsScreen(settings: AppSettings, vm: MainViewModel, locating: Boolean) 
             }
         }
 
-        NightCard {
-            SectionTitle("Adhan alerts")
-            Text("Coming soon.", color = Muted)
-        }
+        TimeZoneCard(settings, vm, fieldColors)
+
+        AlertsCard(settings, vm)
     }
 }
 
@@ -233,6 +245,144 @@ private fun ChoiceRow(
         Column {
             Text(title, color = if (selected) NeonGreen else TextBright)
             subtitle?.let { Text(it, color = Muted, style = MaterialTheme.typography.bodySmall) }
+        }
+    }
+}
+
+@Composable
+private fun TimeZoneCard(
+    settings: AppSettings,
+    vm: MainViewModel,
+    fieldColors: androidx.compose.material3.TextFieldColors,
+) {
+    var query by rememberSaveable { mutableStateOf("") }
+    val matches = remember(query) { TimeZoneOptions.search(query) }
+    NightCard {
+        SectionTitle("Time zone")
+        val current = settings.timeZoneId
+        Text(
+            if (current == null) "Using this phone's time zone: ${settings.zone.id}"
+            else "Chosen: ${TimeZoneOptions.label(current)}",
+            color = TextBright,
+        )
+        Spacer(Modifier.height(4.dp))
+        Text(
+            "If you typed in a place in another time zone, pick that zone here so prayer times and alerts match the place.",
+            color = Muted,
+            style = MaterialTheme.typography.bodySmall,
+        )
+        Spacer(Modifier.height(8.dp))
+        OutlinedTextField(
+            value = query,
+            onValueChange = { query = it },
+            label = { Text("Search, for example London or Asia/Riyadh") },
+            singleLine = true,
+            colors = fieldColors,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        matches.forEach { id ->
+            Text(
+                TimeZoneOptions.label(id),
+                color = Cyan,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable {
+                        vm.setTimeZone(id)
+                        query = ""
+                    }
+                    .padding(vertical = 10.dp),
+            )
+        }
+        if (query.isNotBlank() && matches.isEmpty()) {
+            Text("No zone matches that.", color = Muted, style = MaterialTheme.typography.bodySmall)
+        }
+        if (current != null) {
+            Spacer(Modifier.height(6.dp))
+            OutlinedButton(onClick = { vm.setTimeZone(null) }) { Text("Use this phone's time zone", color = NeonGreen) }
+        }
+    }
+}
+
+@Composable
+private fun AlertsCard(settings: AppSettings, vm: MainViewModel) {
+    val context = LocalContext.current
+    var refresh by remember { mutableStateOf(0) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { refresh++ }
+    val notificationsOk = remember(refresh) { AlertChannel.notificationsAllowed(context) }
+    val exactOk = remember(refresh) { AlertChannel.canScheduleExact(context) }
+
+    val notifLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { refresh++ }
+
+    fun askNotifications() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            context.startActivity(
+                Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            )
+        }
+    }
+
+    NightCard {
+        SectionTitle("Adhan alerts")
+        Text(
+            "A notification at each time you turn on. All five prayers are on by default, sunrise is off. " +
+                "The sound is your phone's own notification sound. No adhan recording is included.",
+            color = Muted,
+            style = MaterialTheme.typography.bodySmall,
+        )
+        Spacer(Modifier.height(8.dp))
+        TimeName.entries.forEach { name ->
+            Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(name.english, color = TextBright)
+                    if (!name.isPrayer) Text("Not a prayer time", color = Muted, style = MaterialTheme.typography.labelSmall)
+                }
+                Switch(
+                    checked = name in settings.alertsEnabled,
+                    onCheckedChange = { on ->
+                        vm.setAlertEnabled(name, on)
+                        if (on && !notificationsOk) askNotifications()
+                    },
+                    colors = SwitchDefaults.colors(
+                        checkedThumbColor = Night,
+                        checkedTrackColor = NeonGreen,
+                        uncheckedThumbColor = Muted,
+                        uncheckedTrackColor = Night,
+                        uncheckedBorderColor = NightLine,
+                    ),
+                )
+            }
+        }
+        if (!settings.hasLocation) {
+            Spacer(Modifier.height(6.dp))
+            Text("Set your location above, or no alert can be scheduled.", color = Cyan, style = MaterialTheme.typography.bodySmall)
+        }
+        if (!notificationsOk) {
+            Spacer(Modifier.height(8.dp))
+            Text("Notifications are not allowed yet, so alerts will not show.", color = Cyan, style = MaterialTheme.typography.bodySmall)
+            Button(
+                onClick = { askNotifications() },
+                colors = ButtonDefaults.buttonColors(containerColor = NeonGreen, contentColor = Night),
+            ) { Text("Allow notifications") }
+        }
+        if (!exactOk) {
+            Spacer(Modifier.height(8.dp))
+            Text(
+                "Exact alarms are not allowed, so alerts can come a few minutes late.",
+                color = Cyan,
+                style = MaterialTheme.typography.bodySmall,
+            )
+            OutlinedButton(onClick = {
+                if (Build.VERSION.SDK_INT >= 31) {
+                    context.startActivity(
+                        Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + context.packageName))
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                    )
+                }
+            }) { Text("Allow exact alarms", color = NeonGreen) }
         }
     }
 }

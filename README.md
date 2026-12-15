@@ -34,7 +34,9 @@ and a qualified Maliki teacher has reviewed the fiqh lessons.
 - **Qibla:** bearing from true north plus a live compass.
 - **Sources:** credits for every library and text.
 - **Look:** approved app icon (adaptive icon plus legacy and round icons) and the Medina splash screen.
-- **Not yet:** adhan alerts (notifications), Quran reader, Arabic lessons, Ibn Ashir chapters, downloads.
+- **Adhan alerts:** a notification at each prayer time (exact alarms), with an on/off switch per time. All five prayers on, sunrise off. Uses the phone's notification sound; no adhan recording is bundled. They are set again after a reboot, clock change or time zone change.
+- **Time zone:** for a place typed in by hand, pick its time zone from the phone's own list (works offline).
+- **Not yet:** Quran reader, Arabic lessons, Ibn Ashir chapters, downloads.
 
 ## Principles
 

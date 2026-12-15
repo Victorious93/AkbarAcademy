@@ -36,6 +36,18 @@ private val credits = listOf(
         null,
     ),
     Credit(
+        "Adhan alerts and sound",
+        "Alerts use Android's own notification sound. No adhan recording is bundled with the app. " +
+            "A recording will only be added if its license is clearly free, and it will be credited here.",
+        null,
+    ),
+    Credit(
+        "Time zones",
+        "The list of time zones comes from the phone's own time zone database (IANA tz database, public domain). " +
+            "Nothing is looked up online.",
+        "https://www.iana.org/time-zones",
+    ),
+    Credit(
         "Android libraries",
         "Kotlin, Jetpack Compose, Material 3, AndroidX and DataStore. Apache License 2.0.",
         "https://developer.android.com/jetpack",

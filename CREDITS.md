@@ -13,7 +13,13 @@ and on the app's **Sources** screen.
 | [kotlinx-datetime](https://github.com/Kotlin/kotlinx-datetime) (pulled in by adhan-kotlin) | JetBrains | Apache 2.0 | Date math inside adhan-kotlin |
 | Kotlin standard library | JetBrains | Apache 2.0 | Language runtime |
 | Jetpack Compose, Material 3, AndroidX Core/Activity/Lifecycle, DataStore, Core SplashScreen | Google / AOSP | Apache 2.0 | User interface and local settings |
+| IANA time zone database (via the phone's java.time) | IANA | Public domain | List of time zones to pick from; no bundled lookup library |
 | java.time `HijrahDate` (Umm al-Qura calendar tables) | Part of the Android platform | Platform | Calculated Hijri date |
+
+## Sounds
+
+Adhan alerts use the phone's own notification sound. **No adhan recording is bundled.** A recording will only be
+added if its license is clearly free, and it will be credited here and on the Sources screen.
 
 ## Art
 
