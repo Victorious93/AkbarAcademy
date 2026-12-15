@@ -8,4 +8,11 @@
         <item name="android:navigationBarColor">@color/night</item>
         <item name="android:colorAccent">@color/neon_green</item>
     </style>
+
+    <!-- Splash screen (androidx core-splashscreen): night background with the approved Medina art. -->
+    <style name="Theme.AkbarAcademy.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/night</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_medina</item>
+        <item name="postSplashScreenTheme">@style/Theme.AkbarAcademy</item>
+    </style>
 </resources>
