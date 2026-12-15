@@ -37,7 +37,8 @@ and a qualified Maliki teacher has reviewed the fiqh lessons.
 - **Look:** approved app icon (adaptive icon plus legacy and round icons) and the Medina splash screen.
 - **Adhan alerts:** a notification at each prayer time (exact alarms), with an on/off switch per time. All five prayers on, sunrise off. Uses the phone's notification sound; no adhan recording is bundled. They are set again after a reboot, clock change or time zone change.
 - **Time zone:** for a place typed in by hand, pick its time zone from the phone's own list (works offline).
-- **Not yet:** reciter audio, Arabic lessons, Ibn Ashir chapters, downloads.
+- **Learn tab:** four offline Arabic units (letters, sounds, marks, 20 first words) with quizzes and saved scores. Written in-house, draft until a teacher reviews them (see docs/CONTENT_REVIEW.md). Text only, no audio.
+- **Not yet:** reciter audio, Ibn Ashir chapters, downloads.
 
 ## Principles
 

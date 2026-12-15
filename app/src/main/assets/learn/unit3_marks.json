@@ -1,0 +1,111 @@
+{
+  "id": 3,
+  "title": "Short Vowels and Marks",
+  "summary": "The small marks that tell you how to say each letter: fatha, kasra, damma, sukun, shadda, tanween, long vowels and madd.",
+  "status": "Draft, teacher review pending",
+  "intro": [
+    "Arabic letters are consonants. Small marks above or below them (called tashkeel or harakat) give the vowel sounds. The Quran is written with these marks, so learning them lets you read it. The letter ب (b) is used for most examples below."
+  ],
+  "sections": [
+    {
+      "heading": "The three short vowels",
+      "body": [
+        "Each short vowel is a small mark. It is said quickly, without stretching."
+      ],
+      "items": [
+        {
+          "arabic": "بَ",
+          "title": "Fatha",
+          "text": "A small slanted line above the letter. Sound: a short \"a\", as in \"about\". بَ = ba."
+        },
+        {
+          "arabic": "بِ",
+          "title": "Kasra",
+          "text": "A small slanted line below the letter. Sound: a short \"i\", as in \"sit\". بِ = bi."
+        },
+        {
+          "arabic": "بُ",
+          "title": "Damma",
+          "text": "A small curl above the letter, like a tiny و. Sound: a short \"u\", as in \"put\". بُ = bu."
+        }
+      ]
+    },
+    {
+      "heading": "Sukun, shadda and tanween",
+      "body": [],
+      "items": [
+        {
+          "arabic": "بْ",
+          "title": "Sukun",
+          "text": "A small circle above the letter. It means no vowel: the letter is said on its own and runs into the next sound. Example: مَنْ = man."
+        },
+        {
+          "arabic": "بّ",
+          "title": "Shadda",
+          "text": "A small mark like a tiny letter \"w\" above the letter. It means the letter is doubled: said twice, with a short pause on the join. Example: رَبَّ = rab-ba."
+        },
+        {
+          "arabic": "بً",
+          "title": "Fathatan (tanween)",
+          "text": "Two fatha marks. They add an \"n\" sound at the end of a word: \"an\". It is usually written with an alif after the letter. Example: كِتَابًا = kitaaban."
+        },
+        {
+          "arabic": "بٍ",
+          "title": "Kasratan (tanween)",
+          "text": "Two kasra marks, below the letter. They add \"in\" at the end of a word. Example: كِتَابٍ = kitaabin."
+        },
+        {
+          "arabic": "بٌ",
+          "title": "Dammatan (tanween)",
+          "text": "Two damma marks. They add \"un\" at the end of a word. Example: كِتَابٌ = kitaabun."
+        }
+      ]
+    },
+    {
+      "heading": "Long vowels",
+      "body": [
+        "A long vowel is a short vowel held longer, by adding a helper letter after it. The helper letter carries no vowel mark of its own."
+      ],
+      "items": [
+        {
+          "arabic": "بَا",
+          "title": "Alif after fatha",
+          "text": "Fatha + ا makes a long \"aa\", as in \"father\". بَا = baa."
+        },
+        {
+          "arabic": "بُو",
+          "title": "Waw after damma",
+          "text": "Damma + و makes a long \"uu\", as in \"moon\". بُو = buu."
+        },
+        {
+          "arabic": "بِي",
+          "title": "Ya after kasra",
+          "text": "Kasra + ي makes a long \"ii\", as in \"see\". بِي = bii."
+        },
+        {
+          "arabic": "هَٰذَا",
+          "title": "Small alif (dagger alif)",
+          "text": "A tiny alif written above a letter. It also makes a long \"aa\". You will see it often in the Quran. Example: هَٰذَا = haadhaa."
+        }
+      ]
+    },
+    {
+      "heading": "Madd (stretching)",
+      "body": [
+        "Madd means \"stretching\". The long vowels above are held longer than the short ones."
+      ],
+      "items": [
+        {
+          "arabic": "آ",
+          "title": "The madd sign",
+          "text": "A wavy sign above an alif (آ) stands for a hamza followed by a long \"aa\", a stretched alif. Example: آمَنَ = aamana."
+        },
+        {
+          "arabic": null,
+          "title": "More madd rules",
+          "text": "Further kinds of madd, with exact lengths, belong to tajweed lessons and should be learned with a qualified teacher. They are not in this unit."
+        }
+      ]
+    }
+  ]
+}

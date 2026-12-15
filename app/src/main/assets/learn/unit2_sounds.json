@@ -1,0 +1,109 @@
+{
+  "id": 2,
+  "title": "Sounds and Places of Speech",
+  "summary": "Where each letter is made (makharij), and the letters English speakers often mix up.",
+  "status": "Draft, teacher review pending",
+  "intro": [
+    "This unit is text only. There are no audio recordings in the app yet, so please listen to a qualified teacher or to recitation to hear each sound. Nothing here replaces a teacher."
+  ],
+  "sections": [
+    {
+      "heading": "Where letters are made (makharij)",
+      "body": [
+        "Makhraj (plural makharij) means \"exit point\". It is the place in the mouth or throat where a letter is made. This is a simple first map. Your teacher will add the finer points."
+      ],
+      "items": [
+        {
+          "arabic": "ا و ي",
+          "title": "The open space (al-jawf)",
+          "text": "The three long vowels (aa, uu, ii) flow out through the open space of the mouth and throat. No part of the tongue or lips closes anywhere."
+        },
+        {
+          "arabic": "ء ه ع ح غ خ",
+          "title": "The throat (al-halq)",
+          "text": "Six letters, in three steps from deep to near the mouth. Deepest: ء ه. Middle: ع ح. Nearest the mouth: غ خ."
+        },
+        {
+          "arabic": "ق ك ج ش ي ض ل ن ر ط د ت ص س ز ظ ذ ث",
+          "title": "The tongue (al-lisan)",
+          "text": "Eighteen letters, the biggest group. Back of the tongue: ق ك. Middle of the tongue: ج ش ي. Side of the tongue: ض. Tip of the tongue: ل ن ر. Tip against the gum behind the upper front teeth: ط د ت. Tip near the lower front teeth: ص س ز. Tip against the edge of the upper front teeth: ظ ذ ث."
+        },
+        {
+          "arabic": "ف ب م و",
+          "title": "The lips (ash-shafatan)",
+          "text": "ف: the inside of the lower lip touches the edge of the upper front teeth. ب م و: both lips are used."
+        },
+        {
+          "arabic": "ن م",
+          "title": "The nose (al-khayshum)",
+          "text": "A humming sound (ghunnah) comes through the nose. You hear it in م and ن, most clearly when they are doubled (مّ نّ)."
+        },
+        {
+          "arabic": "و ي",
+          "title": "Two letters, two jobs",
+          "text": "و and ي are long vowels when they stretch a vowel (uu, ii). They are consonants (w, y) when they start a sound, as in the English words \"we\" and \"yes\"."
+        }
+      ]
+    },
+    {
+      "heading": "Heavy and light letters",
+      "body": [
+        "Seven letters are said \"heavy\": the mouth is fuller and the back of the tongue rises. They are: خ ص ض غ ط ق ظ. All the other letters are light. Many mix-ups below are a light letter against its heavy twin."
+      ],
+      "items": []
+    },
+    {
+      "heading": "Letters English speakers often mix up",
+      "body": [
+        "Each pair or group below is described in words only. Listen to a teacher to hear the difference."
+      ],
+      "items": [
+        {
+          "arabic": "ح / ه",
+          "title": "Haa (ح) and haa (ه)",
+          "text": "ه is a light breath, like the \"h\" in \"hat\". ح comes from the middle of the throat and is tighter and rougher, like breathing on a glass to fog it."
+        },
+        {
+          "arabic": "ع / ء",
+          "title": "Ayn (ع) and hamza (ء)",
+          "text": "ء (hamza) is a short stop of air in the throat, like the break in \"uh-oh\". ع is a deep, voiced squeeze in the middle of the throat. The air keeps flowing while you say it."
+        },
+        {
+          "arabic": "ق / ك",
+          "title": "Qaaf (ق) and kaaf (ك)",
+          "text": "ك is like the English \"k\". ق is made further back, at the very back of the tongue, and the mouth is fuller. It is deeper and heavier."
+        },
+        {
+          "arabic": "ص / س",
+          "title": "Saad (ص) and seen (س)",
+          "text": "س is the light \"s\" of \"sit\". ص is a heavy \"s\": the mouth is fuller and the back of the tongue is raised."
+        },
+        {
+          "arabic": "ض / د",
+          "title": "Daad (ض) and daal (د)",
+          "text": "د is the light \"d\" of \"dog\", with the tongue tip behind the upper teeth. ض is heavy and is made with the side of the tongue, so the mouth is full."
+        },
+        {
+          "arabic": "ط / ت",
+          "title": "Taa (ط) and taa (ت)",
+          "text": "ت is the light \"t\" of \"tin\". ط is a heavy \"t\": the mouth is full and the back of the tongue is raised."
+        },
+        {
+          "arabic": "ظ / ذ / ز",
+          "title": "Zaa (ظ), dhaal (ذ) and zaay (ز)",
+          "text": "ذ is the \"th\" of \"this\", tongue tip at the edge of the upper teeth. ظ is the same place but heavy, with a full mouth. ز is the plain \"z\" of \"zoo\": the tongue stays behind the teeth, not at their edge."
+        },
+        {
+          "arabic": "ث / س",
+          "title": "Thaa (ث) and seen (س)",
+          "text": "ث is the \"th\" of \"think\", tongue tip at the edge of the upper teeth. س is the \"s\" of \"sit\": the tongue stays behind the teeth."
+        },
+        {
+          "arabic": "غ / خ",
+          "title": "Ghayn (غ) and khaa (خ)",
+          "text": "Both come from the back of the throat. خ is rough and airy, like the \"ch\" of \"loch\". غ is the voiced partner: a gargling sound, a little like the French \"r\"."
+        }
+      ]
+    }
+  ]
+}

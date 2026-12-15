@@ -1,0 +1,232 @@
+{
+  "id": 4,
+  "title": "First Words",
+  "summary": "Twenty very common words of the Quran, each with its meaning, root letters and an example ayah.",
+  "status": "Draft, teacher review pending",
+  "intro": [
+    "These words appear again and again in the Quran. Each card shows the meaning, the root letters (where the word has one) and one ayah where the word is found. The ayah text is the Tanzil text, shown exactly as it is in the Quran reader. A \"root\" is the group of usually three letters that carries the core idea of a family of words, for example ك ت ب (writing) gives kitaab (book).",
+    "Meanings are short helps, not translations of the whole ayah. Words are shown in the form they take in the example ayah, with \"al-\" (the) where it is there."
+  ],
+  "words": [
+    {
+      "order": 1,
+      "arabic": "الله",
+      "transliteration": "Allah",
+      "meaning": "Allah, the one God",
+      "quizMeaning": "God",
+      "root": null,
+      "partOfSpeech": "name",
+      "ayah": "1:1",
+      "note": "Scholars differ about whether this name has a root, so none is shown."
+    },
+    {
+      "order": 2,
+      "arabic": "رب",
+      "transliteration": "rabb",
+      "meaning": "Lord; master",
+      "quizMeaning": "Lord",
+      "root": "ر ب ب",
+      "partOfSpeech": "noun",
+      "ayah": "1:2",
+      "note": null
+    },
+    {
+      "order": 3,
+      "arabic": "كتاب",
+      "transliteration": "kitaab",
+      "meaning": "book; the Book",
+      "quizMeaning": "book",
+      "root": "ك ت ب",
+      "partOfSpeech": "noun",
+      "ayah": "2:2",
+      "note": null
+    },
+    {
+      "order": 4,
+      "arabic": "يوم",
+      "transliteration": "yawm",
+      "meaning": "day",
+      "quizMeaning": "day",
+      "root": "ي و م",
+      "partOfSpeech": "noun",
+      "ayah": "1:4",
+      "note": null
+    },
+    {
+      "order": 5,
+      "arabic": "قال",
+      "transliteration": "qaala",
+      "meaning": "he said",
+      "quizMeaning": "he said",
+      "root": "ق و ل",
+      "partOfSpeech": "verb (past)",
+      "ayah": "2:30",
+      "note": null
+    },
+    {
+      "order": 6,
+      "arabic": "قل",
+      "transliteration": "qul",
+      "meaning": "Say! (a command to one person)",
+      "quizMeaning": "Say!",
+      "root": "ق و ل",
+      "partOfSpeech": "verb (command)",
+      "ayah": "112:1",
+      "note": null
+    },
+    {
+      "order": 7,
+      "arabic": "من",
+      "transliteration": "min",
+      "meaning": "from (it can also mean \"who\" or \"whoever\")",
+      "quizMeaning": "from",
+      "root": null,
+      "partOfSpeech": "particle",
+      "ayah": "2:8",
+      "note": "A small word with no root. Which meaning it has depends on the sentence."
+    },
+    {
+      "order": 8,
+      "arabic": "في",
+      "transliteration": "fii",
+      "meaning": "in",
+      "quizMeaning": "in",
+      "root": null,
+      "partOfSpeech": "particle",
+      "ayah": "2:10",
+      "note": null
+    },
+    {
+      "order": 9,
+      "arabic": "على",
+      "transliteration": "alaa",
+      "meaning": "on; upon",
+      "quizMeaning": "on",
+      "root": null,
+      "partOfSpeech": "particle",
+      "ayah": "2:5",
+      "note": null
+    },
+    {
+      "order": 10,
+      "arabic": "إلى",
+      "transliteration": "ilaa",
+      "meaning": "to; towards",
+      "quizMeaning": "to",
+      "root": null,
+      "partOfSpeech": "particle",
+      "ayah": "2:14",
+      "note": null
+    },
+    {
+      "order": 11,
+      "arabic": "هو",
+      "transliteration": "huwa",
+      "meaning": "he",
+      "quizMeaning": "he",
+      "root": null,
+      "partOfSpeech": "pronoun",
+      "ayah": "2:29",
+      "note": null
+    },
+    {
+      "order": 12,
+      "arabic": "لا",
+      "transliteration": "laa",
+      "meaning": "no; not",
+      "quizMeaning": "no / not",
+      "root": null,
+      "partOfSpeech": "particle",
+      "ayah": "2:2",
+      "note": null
+    },
+    {
+      "order": 13,
+      "arabic": "الذين",
+      "transliteration": "alladhiina",
+      "meaning": "those who",
+      "quizMeaning": "those who",
+      "root": null,
+      "partOfSpeech": "pronoun",
+      "ayah": "2:3",
+      "note": null
+    },
+    {
+      "order": 14,
+      "arabic": "الحمد",
+      "transliteration": "al-hamd",
+      "meaning": "the praise",
+      "quizMeaning": "the praise",
+      "root": "ح م د",
+      "partOfSpeech": "noun",
+      "ayah": "1:2",
+      "note": null
+    },
+    {
+      "order": 15,
+      "arabic": "الرحمن",
+      "transliteration": "ar-Rahmaan",
+      "meaning": "the All-Merciful",
+      "quizMeaning": "the All-Merciful",
+      "root": "ر ح م",
+      "partOfSpeech": "name / attribute",
+      "ayah": "1:3",
+      "note": null
+    },
+    {
+      "order": 16,
+      "arabic": "الرحيم",
+      "transliteration": "ar-Rahiim",
+      "meaning": "the Ever-Merciful",
+      "quizMeaning": "the Ever-Merciful",
+      "root": "ر ح م",
+      "partOfSpeech": "name / attribute",
+      "ayah": "1:3",
+      "note": null
+    },
+    {
+      "order": 17,
+      "arabic": "هدى",
+      "transliteration": "hudan",
+      "meaning": "guidance",
+      "quizMeaning": "guidance",
+      "root": "ه د ي",
+      "partOfSpeech": "noun",
+      "ayah": "2:2",
+      "note": null
+    },
+    {
+      "order": 18,
+      "arabic": "الأرض",
+      "transliteration": "al-ard",
+      "meaning": "the earth",
+      "quizMeaning": "the earth",
+      "root": "أ ر ض",
+      "partOfSpeech": "noun",
+      "ayah": "2:11",
+      "note": null
+    },
+    {
+      "order": 19,
+      "arabic": "السماء",
+      "transliteration": "as-samaa",
+      "meaning": "the sky; the heaven",
+      "quizMeaning": "the sky",
+      "root": "س م و",
+      "partOfSpeech": "noun",
+      "ayah": "2:19",
+      "note": null
+    },
+    {
+      "order": 20,
+      "arabic": "آمن",
+      "transliteration": "aamana",
+      "meaning": "he believed",
+      "quizMeaning": "he believed",
+      "root": "أ م ن",
+      "partOfSpeech": "verb (past)",
+      "ayah": "2:285",
+      "note": null
+    }
+  ]
+}
