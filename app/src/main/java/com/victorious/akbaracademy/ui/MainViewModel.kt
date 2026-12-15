@@ -4,16 +4,20 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.batoulapps.adhan2.CalculationMethod
+import com.victorious.akbaracademy.alerts.AlertScheduler
 import com.victorious.akbaracademy.data.AppSettings
 import com.victorious.akbaracademy.data.LocationSource
 import com.victorious.akbaracademy.data.SettingsRepository
 import com.victorious.akbaracademy.hijri.HijriCalendar
 import com.victorious.akbaracademy.location.DeviceLocation
 import com.victorious.akbaracademy.prayer.AsrSchool
+import com.victorious.akbaracademy.prayer.TimeName
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -22,6 +26,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     /** null while the saved settings are still loading. */
     val settings: StateFlow<AppSettings?> = repo.settings.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    init {
+        // Any change that affects alert times sets the next alarm again.
+        viewModelScope.launch {
+            settings.filterNotNull().distinctUntilChanged().collect { AlertScheduler.reschedule(getApplication(), it) }
+        }
+    }
 
     private val _message = MutableStateFlow<String?>(null)
     val message: StateFlow<String?> = _message.asStateFlow()
@@ -61,6 +72,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setMethod(method: CalculationMethod) { viewModelScope.launch { repo.setMethod(method) } }
     fun setSchool(school: AsrSchool) { viewModelScope.launch { repo.setSchool(school) } }
+    fun setTimeZone(id: String?) { viewModelScope.launch { repo.setTimeZone(id) } }
+    fun setAlertEnabled(name: TimeName, enabled: Boolean) { viewModelScope.launch { repo.setAlertEnabled(name, enabled) } }
     fun setHijriOffset(offset: Int) {
         viewModelScope.launch {
             repo.setHijriOffset(offset.coerceIn(HijriCalendar.MIN_OFFSET, HijriCalendar.MAX_OFFSET))
