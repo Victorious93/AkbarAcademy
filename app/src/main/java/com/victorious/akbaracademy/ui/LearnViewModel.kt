@@ -6,6 +6,8 @@ import androidx.lifecycle.viewModelScope
 import com.victorious.akbaracademy.learn.LearnAssets
 import com.victorious.akbaracademy.learn.LearnContent
 import com.victorious.akbaracademy.learn.LearnProgressRepository
+import com.victorious.akbaracademy.learn.MedinaAssets
+import com.victorious.akbaracademy.learn.MedinaContent
 import com.victorious.akbaracademy.learn.Question
 import com.victorious.akbaracademy.learn.QuizEngine
 import com.victorious.akbaracademy.learn.UnitProgress
@@ -20,6 +22,9 @@ sealed interface LearnPage {
     data object Hub : LearnPage
     data class Lesson(val unit: Int) : LearnPage
     data class Quiz(val unit: Int) : LearnPage
+    data object MedinaGuide : LearnPage
+    data class MedinaTopic(val id: String) : LearnPage
+    data object Sadl : LearnPage
 }
 
 data class QuizState(
@@ -47,6 +52,12 @@ class LearnViewModel(app: Application) : AndroidViewModel(app) {
     val progress: StateFlow<Map<Int, UnitProgress>> =
         repo.progress.stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
 
+    private val _medina = MutableStateFlow<MedinaContent?>(null)
+    val medina: StateFlow<MedinaContent?> = _medina.asStateFlow()
+
+    private val _medinaError = MutableStateFlow<String?>(null)
+    val medinaError: StateFlow<String?> = _medinaError.asStateFlow()
+
     private val _page = MutableStateFlow<LearnPage>(LearnPage.Hub)
     val page: StateFlow<LearnPage> = _page.asStateFlow()
 
@@ -61,7 +72,18 @@ class LearnViewModel(app: Application) : AndroidViewModel(app) {
                 _error.value = "The lessons could not be read: ${e.message}"
             }
         }
+        viewModelScope.launch {
+            try {
+                _medina.value = MedinaAssets.load(getApplication())
+            } catch (e: Exception) {
+                _medinaError.value = "The Medina guide could not be read: ${e.message}"
+            }
+        }
     }
+
+    fun openMedinaGuide() { _page.value = LearnPage.MedinaGuide }
+    fun openMedinaTopic(id: String) { _page.value = LearnPage.MedinaTopic(id) }
+    fun openSadl() { _page.value = LearnPage.Sadl }
 
     fun openHub() {
         _page.value = LearnPage.Hub
@@ -102,5 +124,7 @@ class LearnViewModel(app: Application) : AndroidViewModel(app) {
         LearnPage.Hub -> false
         is LearnPage.Lesson -> { openHub(); true }
         is LearnPage.Quiz -> { _page.value = LearnPage.Lesson((_page.value as LearnPage.Quiz).unit); _quiz.value = null; true }
+        LearnPage.MedinaGuide -> { openHub(); true }
+        is LearnPage.MedinaTopic, LearnPage.Sadl -> { openMedinaGuide(); true }
     }
 }

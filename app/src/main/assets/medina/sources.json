@@ -1,0 +1,81 @@
+{
+  "sources": [
+    {
+      "id": "malik_letter",
+      "title": "Malik's letter to al-Layth ibn Sa'd",
+      "status": "pending",
+      "pendingReason": "Malik's letter is reported in classical books (for example Qadi 'Iyad's Tartib al-Madarik), but no typed copy that is clearly free to bundle was found. Arabic Wikisource does not have it. A teacher or a cleared source is needed."
+    },
+    {
+      "id": "layth_reply",
+      "title": "Al-Layth ibn Sa'd's reply to Malik",
+      "status": "included",
+      "file": "layth_reply_to_malik.txt",
+      "citation": {
+        "work": "I'lam al-Muwaqqi'in 'an Rabb al-'Alamin",
+        "author": "Ibn Qayyim al-Jawziyya (d. 751 AH)",
+        "location": "Part 3, section headed رسالة الليث إلى مالك. Ibn al-Qayyim quotes it from al-Fasawi's al-Tarikh wa-l-Ma'rifa, through Yahya ibn 'Abd Allah ibn Bukayr, as the first lines show.",
+        "number": "No number (a letter, quoted in full in this section)",
+        "edition": "Arabic Wikisource typed text, page \"إعلام الموقعين/الجزء الثالث\", revision 107711 (saved 2009-11-21 UTC). The page does not name the printed edition it was typed from. Bundled word for word; the only change is that the Wikisource template {{صل}} is written out as the character it shows on the page (U+FDFA).",
+        "url": "https://ar.wikisource.org/wiki/إعلام_الموقعين/الجزء_الثالث",
+        "revisionUrl": "https://ar.wikisource.org/w/index.php?oldid=107711",
+        "license": "Underlying text: public domain (classical work, author died centuries ago). Wikisource transcription: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0), by Arabic Wikisource contributors."
+      },
+      "translation": "English translation pending: no license-cleared English translation has been found yet."
+    },
+    {
+      "id": "mudawwana_qabd",
+      "title": "al-Mudawwana: Malik's view of qabd in the obligatory prayer",
+      "status": "pending",
+      "pendingReason": "Arabic Wikisource has only page scans of al-Mudawwana al-Kubra, with no typed text, and no other copy that is clearly free to bundle was found. The passage could not be checked word for word, so it is not shown."
+    },
+    {
+      "id": "ibn_abi_shayba_sadl",
+      "title": "Musannaf of Ibn Abi Shayba: reports of early Medinans praying with hands down",
+      "status": "pending",
+      "pendingReason": "Arabic Wikisource has only page scans of the Musannaf of Ibn Abi Shayba, with no typed text, and no other copy that is clearly free to bundle was found. The reports could not be confirmed word for word, so none are shown."
+    },
+    {
+      "id": "abu_humayd",
+      "title": "Abu Humayd al-Sa'idi describes the Prophet's prayer",
+      "status": "included",
+      "file": "bukhari_794_abu_humayd.txt",
+      "citation": {
+        "work": "Sahih al-Bukhari",
+        "author": "Muhammad ibn Isma'il al-Bukhari (d. 256 AH)",
+        "location": "The book titled كتاب صفة الصلاة on Wikisource, chapter باب سنة الجلوس في التشهد",
+        "number": "794 (the number shown on the Wikisource page; other printings may number it differently)",
+        "edition": "Arabic Wikisource typed text, page \"صحيح البخاري/كتاب صفة الصلاة\", revision 253001 (saved 2018-04-02 UTC). The page does not name the printed edition it was typed from. Bundled word for word; the only change is that the Wikisource template {{صل}} is written out as the character it shows on the page (U+FDFA).",
+        "url": "https://ar.wikisource.org/wiki/صحيح_البخاري/كتاب_صفة_الصلاة",
+        "revisionUrl": "https://ar.wikisource.org/w/index.php?oldid=253001",
+        "license": "Underlying text: public domain (classical work, author died centuries ago). Wikisource transcription: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0), by Arabic Wikisource contributors."
+      },
+      "note": "Shown because it is one of the prayer descriptions named when sadl is discussed. In this text as reported, placing one hand on the other is not mentioned. How scholars use this is for a teacher to explain.",
+      "translation": "English translation pending: no license-cleared English translation has been found yet."
+    },
+    {
+      "id": "man_who_prayed_badly",
+      "title": "The man who prayed badly",
+      "status": "included",
+      "file": "bukhari_724_man_who_prayed_badly.txt",
+      "citation": {
+        "work": "Sahih al-Bukhari",
+        "author": "Muhammad ibn Isma'il al-Bukhari (d. 256 AH)",
+        "location": "The book titled كتاب صفة الصلاة on Wikisource, chapter باب وجوب القراءة للإمام والمأموم في الصلوات كلها في الحضر والسفر وما يجهر فيها وما يخافت",
+        "number": "724 (the number shown on the Wikisource page; other printings may number it differently)",
+        "edition": "Arabic Wikisource typed text, page \"صحيح البخاري/كتاب صفة الصلاة\", revision 253001 (saved 2018-04-02 UTC). The page does not name the printed edition it was typed from. Bundled word for word; the only change is that the Wikisource template {{صل}} is written out as the character it shows on the page (U+FDFA).",
+        "url": "https://ar.wikisource.org/wiki/صحيح_البخاري/كتاب_صفة_الصلاة",
+        "revisionUrl": "https://ar.wikisource.org/w/index.php?oldid=253001",
+        "license": "Underlying text: public domain (classical work, author died centuries ago). Wikisource transcription: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0), by Arabic Wikisource contributors."
+      },
+      "note": "Shown because this teaching about prayer is named when sadl is discussed. In this text as reported, placing one hand on the other is not mentioned. How scholars use this is for a teacher to explain.",
+      "translation": "English translation pending: no license-cleared English translation has been found yet."
+    },
+    {
+      "id": "medinan_practice_argument",
+      "title": "The argument from the practice of Medina",
+      "status": "pending",
+      "pendingReason": "No source text was found that is clearly free to bundle and states this argument word for word (for example from a Maliki book). The app does not write this argument in its own words. A teacher should supply the source and its words."
+    }
+  ]
+}

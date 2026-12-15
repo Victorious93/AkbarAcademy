@@ -72,6 +72,8 @@ fun LearnScreen(vm: LearnViewModel, quranBook: QuranBook?) {
     val page by vm.page.collectAsStateWithLifecycle()
     val quiz by vm.quiz.collectAsStateWithLifecycle()
     val progress by vm.progress.collectAsStateWithLifecycle()
+    val medina by vm.medina.collectAsStateWithLifecycle()
+    val medinaError by vm.medinaError.collectAsStateWithLifecycle()
 
     BackHandler(enabled = page != LearnPage.Hub) { vm.back() }
 
@@ -82,7 +84,10 @@ fun LearnScreen(vm: LearnViewModel, quranBook: QuranBook?) {
             CircularProgressIndicator(color = Cyan)
         }
         else -> when (val p = page) {
-            LearnPage.Hub -> Hub(c, progress, vm)
+            LearnPage.Hub -> Hub(c, progress, vm, medina != null, medinaError)
+            LearnPage.MedinaGuide -> medina?.let { MedinaGuideView(it, vm) } ?: vm.openHub()
+            is LearnPage.MedinaTopic -> medina?.let { MedinaTopicView(it, p.id, vm) } ?: vm.openHub()
+            LearnPage.Sadl -> medina?.let { SadlView(it, vm) } ?: vm.openHub()
             is LearnPage.Lesson -> Lesson(c, p.unit, quranBook, vm)
             is LearnPage.Quiz -> {
                 val q = quiz
@@ -93,7 +98,7 @@ fun LearnScreen(vm: LearnViewModel, quranBook: QuranBook?) {
 }
 
 @Composable
-private fun Hub(content: LearnContent, progress: Map<Int, UnitProgress>, vm: LearnViewModel) {
+private fun Hub(content: LearnContent, progress: Map<Int, UnitProgress>, vm: LearnViewModel, medinaReady: Boolean, medinaError: String?) {
     LazyColumn(
         Modifier.fillMaxSize().padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -116,6 +121,10 @@ private fun Hub(content: LearnContent, progress: Map<Int, UnitProgress>, vm: Lea
             }
         }
         items(content.headers) { h -> UnitCard(h, progress[h.id] ?: UnitProgress(), vm) }
+        item {
+            MedinaHubCard(vm, medinaReady)
+            medinaError?.let { Text(it, color = Cyan, style = MaterialTheme.typography.bodySmall) }
+        }
         item { Spacer(Modifier.height(16.dp)) }
     }
 }

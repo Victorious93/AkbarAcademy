@@ -48,6 +48,29 @@ They are drafts, waiting for a qualified teacher (see `docs/CONTENT_REVIEW.md`).
 Example ayahs are read from the bundled Tanzil text, unchanged, and shown in the Amiri Quran font (OFL, listed above).
 The lessons are parsed with kotlinx-serialization-json (JetBrains, Apache 2.0).
 
+## The 'amal of Medina guide and the sadl evidence page (Learn tab)
+
+The English on these pages was **AI-written** (drafted for the app for Victorious). Every page is labelled
+"Draft, teacher review pending, not a ruling" and every line is logged in `docs/CONTENT_REVIEW.md`. No rulings.
+Modern books by Yasin Dutton and Umar F. Abd-Allah Wymann-Landgraf are named as further reading only; nothing is quoted.
+
+Arabic source texts are in `app/src/main/assets/medina/sources/`. They are **cut word for word** from Arabic Wikisource
+(the only change: the Wikisource template {{صل}} is written out as the character it shows, ﷺ U+FDFA) and SHA-256 pinned
+by `MedinaContentTest`. The classical texts are public domain. The Wikisource transcriptions are licensed
+**CC BY-SA 4.0** (Arabic Wikisource contributors), so these three files stay under CC BY-SA 4.0 (see
+`third_party/wikisource/NOTICE.md`). Wikisource does not name the printed edition these pages were typed from.
+
+| Text | Source page and revision | File and SHA-256 |
+|---|---|---|
+| Al-Layth ibn Sa'd's reply to Malik, as quoted by Ibn Qayyim al-Jawziyya (d. 751 AH) in *I'lam al-Muwaqqi'in*, part 3, section "رسالة الليث إلى مالك" (he quotes it from al-Fasawi's *al-Tarikh wa-l-Ma'rifa*) | https://ar.wikisource.org/wiki/إعلام_الموقعين/الجزء_الثالث , revision 107711 (https://ar.wikisource.org/w/index.php?oldid=107711) | `layth_reply_to_malik.txt` `ba600b46a9db3f10048acdead2de9b23a5be45abb5a3b3bc8383feb9fe2308e5` |
+| *Sahih al-Bukhari*, Abu Humayd al-Sa'idi's description of the prayer, chapter "باب سنة الجلوس في التشهد", number 794 as shown on Wikisource | https://ar.wikisource.org/wiki/صحيح_البخاري/كتاب_صفة_الصلاة , revision 253001 (https://ar.wikisource.org/w/index.php?oldid=253001) | `bukhari_794_abu_humayd.txt` `725b4067c485ca7e3358d9e08151989dcfdc8a04aa828385a09592404173efca` |
+| *Sahih al-Bukhari*, the man who prayed badly, chapter "باب وجوب القراءة للإمام والمأموم ...", number 724 as shown on Wikisource | same page and revision as above | `bukhari_724_man_who_prayed_badly.txt` `fab138051b4bf97dff3a1bf39458123a5c65fd5c80ac658886563b9f6c3acd20` |
+
+**Source pending (shown in the app as an empty "Source pending" slot):** Malik's letter to al-Layth; the passage of
+*al-Mudawwana* on qabd; reports in Ibn Abi Shayba's *Musannaf*; the argument from Medinan practice. Arabic Wikisource has
+only page scans of *al-Mudawwana* and the *Musannaf*, and no free typed copy of Malik's letter was found.
+**No English translation** of any source text is bundled: none has been license-cleared yet.
+
 ## Sounds
 
 Adhan alerts use the phone's own notification sound. **No adhan recording is bundled.** A recording will only be

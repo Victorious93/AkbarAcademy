@@ -88,6 +88,23 @@ private val credits = listOf(
         null,
     ),
     Credit(
+        "Guide: the 'amal of Medina, and the sadl evidence page (Learn tab)",
+        "English on these pages was AI-written for the app and is labelled \"Draft, teacher review pending, not a ruling\". " +
+            "Books by Yasin Dutton and Umar F. Abd-Allah Wymann-Landgraf are named as further reading only, never quoted.",
+        null,
+    ),
+    Credit(
+        "Arabic source texts: Arabic Wikisource",
+        "Word for word from Arabic Wikisource (by Arabic Wikisource contributors), CC BY-SA 4.0; the classical texts " +
+            "themselves are public domain. Al-Layth ibn Sa'd's reply to Malik, from Ibn al-Qayyim's I'lam al-Muwaqqi'in, " +
+            "part 3 (revision 107711). Two reports from Sahih al-Bukhari, numbers 794 and 724 as shown on " +
+            "Wikisource (revision 253001). Wikisource does not name the printed edition. Only change: the " +
+            "template for the salutation is written out as the sign it shows. Not yet cleared, so shown as " +
+            "\"Source pending\": Malik's letter to al-Layth, al-Mudawwana, Ibn Abi Shayba's Musannaf. No English " +
+            "translation of these texts is bundled.",
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+    ),
+    Credit(
         "Arabic font: Amiri Quran",
         "Copyright 2010-2022 The Amiri Project Authors. SIL Open Font License 1.1. Used unchanged.",
         "https://github.com/aliftype/amiri",
