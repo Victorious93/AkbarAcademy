@@ -1,0 +1,69 @@
+package com.victorious.akbaracademy.ui
+
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.batoulapps.adhan2.CalculationMethod
+import com.victorious.akbaracademy.data.AppSettings
+import com.victorious.akbaracademy.data.LocationSource
+import com.victorious.akbaracademy.data.SettingsRepository
+import com.victorious.akbaracademy.hijri.HijriCalendar
+import com.victorious.akbaracademy.location.DeviceLocation
+import com.victorious.akbaracademy.prayer.AsrSchool
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+
+class MainViewModel(app: Application) : AndroidViewModel(app) {
+    private val repo = SettingsRepository(app)
+
+    /** null while the saved settings are still loading. */
+    val settings: StateFlow<AppSettings?> = repo.settings.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    private val _message = MutableStateFlow<String?>(null)
+    val message: StateFlow<String?> = _message.asStateFlow()
+
+    private val _locating = MutableStateFlow(false)
+    val locating: StateFlow<Boolean> = _locating.asStateFlow()
+
+    fun clearMessage() { _message.value = null }
+
+    fun useDeviceLocation() {
+        if (_locating.value) return
+        viewModelScope.launch {
+            _locating.value = true
+            val loc = DeviceLocation.current(getApplication())
+            _locating.value = false
+            if (loc == null) {
+                _message.value = "Could not get your location. Check that location is on, or enter it by hand."
+            } else {
+                repo.setLocation(loc.latitude, loc.longitude, LocationSource.DEVICE)
+                _message.value = "Location saved on this phone."
+            }
+        }
+    }
+
+    /** Returns an error message, or null if saved. */
+    fun setManualLocation(latText: String, lonText: String): String? {
+        val lat = latText.trim().replace(',', '.').toDoubleOrNull()
+        val lon = lonText.trim().replace(',', '.').toDoubleOrNull()
+        if (lat == null || lat !in -90.0..90.0) return "Latitude must be a number from -90 to 90."
+        if (lon == null || lon !in -180.0..180.0) return "Longitude must be a number from -180 to 180."
+        viewModelScope.launch {
+            repo.setLocation(lat, lon, LocationSource.MANUAL)
+            _message.value = "Location saved on this phone."
+        }
+        return null
+    }
+
+    fun setMethod(method: CalculationMethod) { viewModelScope.launch { repo.setMethod(method) } }
+    fun setSchool(school: AsrSchool) { viewModelScope.launch { repo.setSchool(school) } }
+    fun setHijriOffset(offset: Int) {
+        viewModelScope.launch {
+            repo.setHijriOffset(offset.coerceIn(HijriCalendar.MIN_OFFSET, HijriCalendar.MAX_OFFSET))
+        }
+    }
+}
