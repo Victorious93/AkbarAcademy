@@ -467,3 +467,74 @@ AI-written notes on included items (shown with the label):
 - `abu_humayd`: Shown because it is one of the prayer descriptions named when sadl is discussed. In this text as reported, placing one hand on the other is not mentioned. How scholars use this is for a teacher to explain.
 - `man_who_prayed_badly`: Shown because this teaching about prayer is named when sadl is discussed. In this text as reported, placing one hand on the other is not mentioned. How scholars use this is for a teacher to explain.
 
+---
+
+# Ibn Ashir (al-Murshid al-Mu'in): purification and prayer chapters
+
+**Status: framework only. The Arabic text is pending a cleared source.**
+
+Decision (Dec 14, 2026, picked by Chief of Staff for Don): show the Arabic matn only (public domain, source credited),
+plus a word list that is vocabulary only, with no rulings. Every English explanation slot shows
+"awaiting teacher's explanation" until a qualified Maliki teacher writes it. No AI English summaries of fiqh are written.
+
+What is in the app now:
+
+| File | Content |
+|---|---|
+| `app/src/main/assets/matn/ibn_ashir.json` | The matn file. Empty on purpose: no chapters, no verses, no word list, no source. |
+| `app/src/main/java/.../matn/IbnAshirMatn.kt` | Data model (chapters, sections, verses, word list, source) and the fixed texts. |
+| `app/src/main/java/.../ui/screens/IbnAshirScreen.kt` | Screens in the Learn tab: chapters, one chapter, word list. |
+
+While the file is empty, the screens show "Arabic text pending a cleared source". Each verse or section has an English
+explanation slot that always shows exactly "awaiting teacher's explanation", even if the file holds other text.
+The word list has the format Arabic word, transliteration, plain English meaning of the word only, and is marked
+"draft, teacher review pending". It has no entries yet. Unit tests check that the file stays empty, that no Arabic
+letters are bundled, and that every explanation slot is empty.
+
+## File format (for when a cleared source is added)
+
+```json
+{
+  "work": "Ibn Ashir (al-Murshid al-Mu'in)",
+  "source": { "name": "...", "edition": "...", "license": "...", "url": "..." },
+  "chapters": [
+    {
+      "id": "purification",
+      "title": "...",
+      "verses": [ { "number": 1, "arabic": "...", "explanation": null } ],
+      "sections": [ { "id": "...", "title": "...", "verses": [], "explanation": null } ]
+    }
+  ],
+  "vocabulary": [ { "arabic": "...", "transliteration": "...", "gloss": "...", "chapterId": "purification" } ]
+}
+```
+
+Leave every `explanation` empty (null). The app does not show it.
+
+## Teacher checklist
+
+Please tick each line and write notes beside anything that is wrong.
+
+**Source and license**
+- [ ] The Arabic text comes from a source that is cleared for reuse in a public Apache-2.0 repo, and the edition is named.
+- [ ] The source is credited on the Sources screen.
+
+**Arabic matn**
+- [ ] The text is the matn of Ibn Ashir itself, not a commentary.
+- [ ] Only the purification and prayer chapters are included, and both are complete.
+- [ ] Every verse is copied exactly, with the same vowelling, spelling and verse order as the chosen edition.
+- [ ] No verse is missing, added, merged or split.
+- [ ] Chapter and section headings match the chosen edition.
+- [ ] The Arabic shows correctly, right to left, in the Amiri font on a phone.
+
+**English explanations**
+- [ ] Every explanation slot still shows "awaiting teacher's explanation" until you write it.
+- [ ] No AI-written explanation or summary is shown anywhere.
+
+**Word list**
+- [ ] Each entry is only an Arabic word, its transliteration and a plain English meaning of that word.
+- [ ] No entry explains a ruling.
+- [ ] Transliteration and meanings are correct.
+- [ ] The list is marked "draft, teacher review pending" until you approve it.
+
+**Reviewer:** ____________________  **Date:** ____________  **Notes:**
