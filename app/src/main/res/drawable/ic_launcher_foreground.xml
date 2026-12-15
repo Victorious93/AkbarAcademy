@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Placeholder launcher icon: crescent and star, drawn in-house. Will be replaced by the final logo art. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#00FF9C"
+        android:fillType="evenOdd"
+        android:pathData="M30,54 a24,24 0 1,0 48,0 a24,24 0 1,0 -48,0 Z M44,50 a16,16 0 1,0 32,0 a16,16 0 1,0 -32,0 Z" />
+    <path
+        android:fillColor="#00FF9C"
+        android:pathData="M64,43 L66,48 L71,50 L66,52 L64,57 L62,52 L57,50 L62,48 Z" />
+</vector>

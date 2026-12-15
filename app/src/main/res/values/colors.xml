@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Window colors before Compose draws. Keep in sync with ui/theme/Color.kt. -->
+    <color name="night">#0B0F1A</color>
+    <color name="neon_green">#00FF9C</color>
+    <color name="cyan">#00E5FF</color>
+    <color name="pink">#FF2BD6</color>
+</resources>
