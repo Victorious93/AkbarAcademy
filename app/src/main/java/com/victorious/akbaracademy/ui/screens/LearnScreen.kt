@@ -48,6 +48,10 @@ import com.victorious.akbaracademy.ui.theme.Night
 import com.victorious.akbaracademy.ui.theme.NightLine
 import com.victorious.akbaracademy.ui.theme.TextBright
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 
 private fun String.hasArabic() = any { it in '\u0600'..'\u06FF' }
 
@@ -77,6 +81,12 @@ fun LearnScreen(vm: LearnViewModel, quranBook: QuranBook?) {
 
     BackHandler(enabled = page != LearnPage.Hub) { vm.back() }
 
+    var showIbnAshir by rememberSaveable { mutableStateOf(false) }
+    if (showIbnAshir) {
+        IbnAshirScreen(onExit = { showIbnAshir = false })
+        return
+    }
+
     val c = content
     when {
         error != null -> Text(error!!, color = Cyan, modifier = Modifier.padding(16.dp))
@@ -84,7 +94,7 @@ fun LearnScreen(vm: LearnViewModel, quranBook: QuranBook?) {
             CircularProgressIndicator(color = Cyan)
         }
         else -> when (val p = page) {
-            LearnPage.Hub -> Hub(c, progress, vm, medina != null, medinaError)
+            LearnPage.Hub -> Hub(c, progress, vm, medina != null, medinaError, onOpenIbnAshir = { showIbnAshir = true })
             LearnPage.MedinaGuide -> medina?.let { MedinaGuideView(it, vm) } ?: vm.openHub()
             is LearnPage.MedinaTopic -> medina?.let { MedinaTopicView(it, p.id, vm) } ?: vm.openHub()
             LearnPage.Sadl -> medina?.let { SadlView(it, vm) } ?: vm.openHub()
@@ -98,7 +108,7 @@ fun LearnScreen(vm: LearnViewModel, quranBook: QuranBook?) {
 }
 
 @Composable
-private fun Hub(content: LearnContent, progress: Map<Int, UnitProgress>, vm: LearnViewModel, medinaReady: Boolean, medinaError: String?) {
+private fun Hub(content: LearnContent, progress: Map<Int, UnitProgress>, vm: LearnViewModel, medinaReady: Boolean, medinaError: String?, onOpenIbnAshir: () -> Unit) {
     LazyColumn(
         Modifier.fillMaxSize().padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -125,6 +135,7 @@ private fun Hub(content: LearnContent, progress: Map<Int, UnitProgress>, vm: Lea
             MedinaHubCard(vm, medinaReady)
             medinaError?.let { Text(it, color = Cyan, style = MaterialTheme.typography.bodySmall) }
         }
+        item { IbnAshirEntryCard(onOpen = onOpenIbnAshir) }
         item { Spacer(Modifier.height(16.dp)) }
     }
 }
