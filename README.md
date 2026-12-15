@@ -1,6 +1,26 @@
-# Akbar Academy
+<p align="center">
+  <img src="docs/images/splash-medina.jpg" alt="Akbar Academy: neon crescent, star and Medina mosque" width="420">
+</p>
 
-Akbar Academy: Maliki (school of Medina) prayer and learning app for Android, with Quran, Quranic Arabic and hadith. By Victorious.
+<h1 align="center">Akbar Academy</h1>
+
+<p align="center">
+  <img src="docs/images/icon.png" alt="Akbar Academy app icon" width="96">
+</p>
+
+Akbar Academy is a Muslim prayer and learning app for Android that teaches according to the school of Medina
+(the Maliki madhhab). It brings together prayer times, the Qibla, the Hijri date, the Quran, Quranic Arabic and,
+later, Maliki lessons with every ruling tied to its source. Offline-first, with no accounts, ads or tracking. By Victorious.
+
+## Theme colors
+
+| Role | Color |
+|---|---|
+| Background (always dark, never white) | `#0B0F1A` |
+| Main accent (primary) | neon green `#00FF9C` |
+| Second accent (secondary) | cyan-blue `#00E5FF` |
+
+All app colors live in one file: `app/src/main/java/com/victorious/akbaracademy/ui/theme/Color.kt`.
 
 **Status:** v0.1 in progress. Private test build only (sideload). No public release until licenses are cleared
 and a qualified Maliki teacher has reviewed the fiqh lessons.
@@ -13,13 +33,13 @@ and a qualified Maliki teacher has reviewed the fiqh lessons.
 - **Hijri date:** calculated (Umm al-Qura tables). It can differ by a day from local moon sighting, so there is a ±2 day adjustment.
 - **Qibla:** bearing from true north plus a live compass.
 - **Sources:** credits for every library and text.
+- **Look:** approved app icon (adaptive icon plus legacy and round icons) and the Medina splash screen.
 - **Not yet:** adhan alerts (notifications), Quran reader, Arabic lessons, Ibn Ashir chapters, downloads.
 
 ## Principles
 
 - Kotlin + Jetpack Compose, offline-first. No accounts, ads, or tracking. The app has no internet permission.
-- Dark neon theme only (background #0B0F1A, neon green #00FF9C as the main accent, cyan-blue #00E5FF as the second accent). Never white backgrounds.
-  All colors live in `app/src/main/java/com/victorious/akbaracademy/ui/theme/Color.kt`.
+- Dark neon theme only (see Theme colors above). Never white backgrounds.
 - Never ship uncleared copyrighted texts. Never invent rulings or hadith. Every ruling shows its source. No AI-generated fiqh.
 
 ## Build
