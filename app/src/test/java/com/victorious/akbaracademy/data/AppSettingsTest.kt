@@ -24,4 +24,9 @@ class AppSettingsTest {
         assertEquals(5, s.alertsEnabled.size)
         assertTrue(TimeName.SUNRISE !in s.alertsEnabled)
     }
+
+    @Test fun advanceAndSeparateChannelsAreOptIn() {
+        assertEquals(0, AppSettings().advanceMinutes)
+        assertTrue(AppSettings().customChannels.isEmpty())
+    }
 }

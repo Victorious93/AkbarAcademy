@@ -85,4 +85,29 @@ class AlertPlannerTest {
         val nyFajr = PrayerCalculator.compute(lat, lon, date, ny).of(TimeName.FAJR)
         assertTrue(riyadhFajr.toLocalTime() != nyFajr.toLocalTime())
     }
+
+    private fun early(after: ZonedDateTime, minutes: Int, enabled: Set<TimeName> = AlertPlanner.defaultEnabled) =
+        AlertPlanner.advance(lat, lon, CalculationMethod.MUSLIM_WORLD_LEAGUE, AsrSchool.MALIKI, zone, enabled, after, minutes)
+
+    @Test fun advanceIsOptionalAndNeverTargetsSunrise() {
+        val after = day.of(TimeName.FAJR)
+        for (minutes in listOf(0, -1, 7, 60)) assertNull(early(after, minutes))
+        assertNull(early(after, 10, setOf(TimeName.SUNRISE)))
+        assertNull(early(after, 10, emptySet()))
+    }
+
+    @Test fun advanceKeepsTheOriginalPrayerAlert() {
+        val dhuhr = day.of(TimeName.DHUHR)
+        for (minutes in listOf(5, 10, 15, 30)) {
+            val due = dhuhr.minusMinutes(minutes.toLong())
+            assertEquals(due, early(due.minusSeconds(1), minutes)?.second)
+            assertEquals(TimeName.ASR, early(due, minutes)?.first)
+            assertEquals(dhuhr, next(due)?.second)
+        }
+    }
+
+    @Test fun advanceRollsOverToTomorrow() {
+        val after = day.of(TimeName.ISHA).withZoneSameInstant(ZoneId.of("America/New_York"))
+        assertEquals(next(after)?.second?.minusMinutes(15), early(after, 15)?.second)
+    }
 }

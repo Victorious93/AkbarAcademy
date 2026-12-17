@@ -35,11 +35,11 @@ and a qualified Maliki teacher has reviewed the fiqh lessons.
 - **Quran:** all 114 surahs offline. Tanzil Hafs (Uthmani) text, unchanged, with Pickthall's English under each ayah on request. Adjustable text size (Amiri Quran font), and it remembers where you stopped.
 - **Sources:** credits for every library and text.
 - **Look:** approved app icon (adaptive icon plus legacy and round icons) and the Medina splash screen.
-- **Adhan alerts:** a notification at each prayer time (exact alarms), with an on/off switch per time. All five prayers on, sunrise off. Uses the phone's notification sound; no adhan recording is bundled. They are set again after a reboot, clock change or time zone change.
+- **Adhan alerts:** a notification at each prayer time (exact alarms), with an on/off switch per time. All five prayers on, sunrise off. Optional advance notice (5, 10, 15 or 30 minutes) applies to all enabled prayers except sunrise. Advance notices default to off and may be skipped in device idle. The original prayer alarm remains independent. Each prayer can opt into separate Android sound and vibration controls. No adhan recording is bundled. They are set again after a reboot, clock change or time zone change.
 - **Time zone:** for a place typed in by hand, pick its time zone from the phone's own list (works offline).
 - **Learn tab:** four offline Arabic units (letters, sounds, marks, 20 first words) with quizzes and saved scores. Written in-house, draft until a teacher reviews them (see docs/CONTENT_REVIEW.md). Text only, no audio.
 - **'Amal of Medina guide (Learn tab):** short history guide (AI-written English, labelled "Draft, teacher review pending, not a ruling") plus a sadl evidence page. Arabic source texts are word for word from Arabic Wikisource (CC BY-SA 4.0), hash-pinned; sources not yet cleared show as "Source pending". No rulings.
-- **How to pray (Learn tab):** Maliki study outline with separate Fajr, Dhuhr, Asr, Maghrib and Isha modules, topic navigation and external references. Offline step-by-step instructions and illustrations are held until teacher review and reuse clearance. No AI-written fiqh.
+- **How to pray (Learn tab):** Maliki study outline with separate Fajr, Dhuhr, Asr, Maghrib and Isha modules, topic navigation, offline Quran practice with English toggle, Arabic reports and prayer-specific Al-Risala links. Offline step-by-step instructions and illustrations are held until teacher review and reuse clearance. No AI-written fiqh.
 - **Not yet:** reciter audio, Ibn Ashir chapters, approved prayer-guide instructions, downloads.
 
 ## Principles

@@ -1,5 +1,6 @@
 package com.victorious.akbaracademy.ui.screens
 
+import androidx.compose.material3.TextButton
 import android.Manifest
 import android.content.Intent
 import android.net.Uri
@@ -327,6 +328,9 @@ private fun AlertsCard(settings: AppSettings, vm: MainViewModel) {
 
     NightCard {
         SectionTitle("Adhan alerts")
+        var channelError by rememberSaveable { mutableStateOf(false) }
+        if (channelError) Text("Open Android Settings → Apps → Akbar Academy → Notifications to change sound and vibration.", color = Cyan)
+        Text("Custom sound and vibration use a separate Android channel for that prayer and its advance notice. Check its settings before relying on it.", color = Muted)
         Text(
             "A notification at each time you turn on. All five prayers are on by default, sunrise is off. " +
                 "The sound is your phone's own notification sound. No adhan recording is included.",
@@ -355,6 +359,29 @@ private fun AlertsCard(settings: AppSettings, vm: MainViewModel) {
                     ),
                 )
             }
+            if (name.isPrayer && name in settings.alertsEnabled) {
+                val custom = name in settings.customChannels
+                TextButton(onClick = {
+                    if (!custom) AlertChannel.create(context, name)
+                    vm.setCustomChannel(name, !custom)
+                }) { Text(if (custom) "Use shared settings for ${name.english}" else "Customize ${name.english} sound and vibration", color = Cyan) }
+                if (custom) OutlinedButton(onClick = {
+                    AlertChannel.create(context, name)
+                    channelError = runCatching {
+                        context.startActivity(Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+                            .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+                            .putExtra(Settings.EXTRA_CHANNEL_ID, AlertChannel.idFor(name)))
+                    }.isFailure
+                }) { Text("Open ${name.english} sound and vibration", color = NeonGreen) }
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+        SectionTitle("Advance reminder")
+        Text("Extra notice before enabled prayers, excluding sunrise. Battery saving may delay or skip this notice. Prayer-time alerts stay on.", color = Muted)
+        com.victorious.akbaracademy.prayer.AlertPlanner.leads.forEach { minutes ->
+            ChoiceRow(settings.advanceMinutes == minutes,
+                if (minutes == 0) "Off" else "$minutes minutes before",
+                null, { vm.setAdvance(minutes) }, RadioButtonDefaults.colors(selectedColor = NeonGreen))
         }
         if (!settings.hasLocation) {
             Spacer(Modifier.height(6.dp))

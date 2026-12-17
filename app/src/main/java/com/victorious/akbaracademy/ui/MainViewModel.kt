@@ -73,6 +73,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun setMethod(method: CalculationMethod) { viewModelScope.launch { repo.setMethod(method) } }
     fun setSchool(school: AsrSchool) { viewModelScope.launch { repo.setSchool(school) } }
     fun setTimeZone(id: String?) { viewModelScope.launch { repo.setTimeZone(id) } }
+    fun setCustomChannel(name: TimeName, enabled: Boolean) {
+        viewModelScope.launch { repo.setCustomChannel(name, enabled) }
+    }
+    fun setAdvance(minutes: Int) { viewModelScope.launch { repo.setAdvance(minutes) } }
     fun setAlertEnabled(name: TimeName, enabled: Boolean) { viewModelScope.launch { repo.setAlertEnabled(name, enabled) } }
     fun setHijriOffset(offset: Int) {
         viewModelScope.launch {

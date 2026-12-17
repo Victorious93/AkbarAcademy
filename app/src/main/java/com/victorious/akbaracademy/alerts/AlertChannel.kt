@@ -1,5 +1,6 @@
 package com.victorious.akbaracademy.alerts
 
+import com.victorious.akbaracademy.prayer.TimeName
 import android.Manifest
 import android.app.AlarmManager
 import android.app.NotificationChannel
@@ -16,10 +17,13 @@ import androidx.core.content.ContextCompat
 object AlertChannel {
     const val ID = "adhan_alerts"
 
-    fun create(context: Context) {
+    fun idFor(prayer: TimeName?) = if (prayer == null) ID else "prayer_${prayer.name.lowercase()}"
+
+    fun create(context: Context, prayer: TimeName? = null) {
+        val id = idFor(prayer)
         val nm = context.getSystemService(NotificationManager::class.java) ?: return
-        if (nm.getNotificationChannel(ID) != null) return
-        val channel = NotificationChannel(ID, "Prayer time alerts", NotificationManager.IMPORTANCE_HIGH).apply {
+        if (nm.getNotificationChannel(id) != null) return
+        val channel = NotificationChannel(id, prayer?.let { "${it.english} reminders" } ?: "Prayer time alerts", NotificationManager.IMPORTANCE_HIGH).apply {
             description = "A notification at each prayer time you turn on in Settings."
             // The phone's own notification sound. No adhan recording is bundled with the app.
             setSound(
