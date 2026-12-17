@@ -34,4 +34,15 @@ class PrayerGuideTest {
             assertTrue(topic.referenceIds.all { id -> guide.sources.any { it.id == id } })
         }
     }
+
+    @Test fun studyTopicsAndPrayerReadingsResolve() {
+        assertEquals(guide.topics.map { it.id }.toSet(), PrayerStudy.questions.keys)
+        assertEquals(guide.modules.map { it.id }.toSet() - "questions", PrayerStudy.chapters.keys)
+        val verses = File("src/main/assets/quran/quran-uthmani.txt").readLines()
+            .map { it.substringBeforeLast('|') }.toSet()
+        PrayerStudy.passages.values.flatten().forEach { p ->
+            assertTrue(p.first <= p.last)
+            for (v in p.first..p.last) assertTrue("${p.surah}|$v" in verses)
+        }
+    }
 }

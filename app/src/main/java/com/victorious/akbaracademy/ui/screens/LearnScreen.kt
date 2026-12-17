@@ -84,7 +84,7 @@ fun LearnScreen(vm: LearnViewModel, quranBook: QuranBook?) {
     var showIbnAshir by rememberSaveable { mutableStateOf(false) }
     var showPrayerGuide by rememberSaveable { mutableStateOf(false) }
     if (showPrayerGuide) {
-        PrayerGuideScreen(onExit = { showPrayerGuide = false })
+        PrayerGuideScreen(quranBook, medina, onExit = { showPrayerGuide = false })
         return
     }
     if (showIbnAshir) {
