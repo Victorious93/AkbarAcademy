@@ -82,6 +82,11 @@ fun LearnScreen(vm: LearnViewModel, quranBook: QuranBook?) {
     BackHandler(enabled = page != LearnPage.Hub) { vm.back() }
 
     var showIbnAshir by rememberSaveable { mutableStateOf(false) }
+    var showPrayerGuide by rememberSaveable { mutableStateOf(false) }
+    if (showPrayerGuide) {
+        PrayerGuideScreen(onExit = { showPrayerGuide = false })
+        return
+    }
     if (showIbnAshir) {
         IbnAshirScreen(onExit = { showIbnAshir = false })
         return
@@ -94,7 +99,7 @@ fun LearnScreen(vm: LearnViewModel, quranBook: QuranBook?) {
             CircularProgressIndicator(color = Cyan)
         }
         else -> when (val p = page) {
-            LearnPage.Hub -> Hub(c, progress, vm, medina != null, medinaError, onOpenIbnAshir = { showIbnAshir = true })
+            LearnPage.Hub -> Hub(c, progress, vm, medina != null, medinaError, onOpenIbnAshir = { showIbnAshir = true }, onOpenPrayerGuide = { showPrayerGuide = true })
             LearnPage.MedinaGuide -> medina?.let { MedinaGuideView(it, vm) } ?: vm.openHub()
             is LearnPage.MedinaTopic -> medina?.let { MedinaTopicView(it, p.id, vm) } ?: vm.openHub()
             LearnPage.Sadl -> medina?.let { SadlView(it, vm) } ?: vm.openHub()
@@ -108,7 +113,7 @@ fun LearnScreen(vm: LearnViewModel, quranBook: QuranBook?) {
 }
 
 @Composable
-private fun Hub(content: LearnContent, progress: Map<Int, UnitProgress>, vm: LearnViewModel, medinaReady: Boolean, medinaError: String?, onOpenIbnAshir: () -> Unit) {
+private fun Hub(content: LearnContent, progress: Map<Int, UnitProgress>, vm: LearnViewModel, medinaReady: Boolean, medinaError: String?, onOpenIbnAshir: () -> Unit, onOpenPrayerGuide: () -> Unit) {
     LazyColumn(
         Modifier.fillMaxSize().padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -117,7 +122,7 @@ private fun Hub(content: LearnContent, progress: Map<Int, UnitProgress>, vm: Lea
             Spacer(Modifier.height(16.dp))
             Text("Learn", color = NeonGreen, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
             Text(
-                "First steps in Quranic Arabic. Lessons are written for this app and work fully offline.",
+                "Quranic Arabic, daily worship and the Maliki school. Bundled lessons work offline.",
                 color = Muted,
                 style = MaterialTheme.typography.bodyMedium,
             )
@@ -130,6 +135,7 @@ private fun Hub(content: LearnContent, progress: Map<Int, UnitProgress>, vm: Lea
                 )
             }
         }
+        item { PrayerGuideEntryCard(onOpen = onOpenPrayerGuide) }
         items(content.headers) { h -> UnitCard(h, progress[h.id] ?: UnitProgress(), vm) }
         item {
             MedinaHubCard(vm, medinaReady)
