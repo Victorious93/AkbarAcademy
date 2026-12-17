@@ -1,0 +1,274 @@
+{
+  "sources": [
+    {
+      "id": "risala",
+      "title": "Al-Risala — Ibn Abi Zayd al-Qayrawani",
+      "detail": "Prayer chapter, translated by Aisha Bewley. External reference; translation is not bundled.",
+      "url": "https://aishabewley.org/rispray"
+    },
+    {
+      "id": "revealed_path",
+      "title": "The Revealed Path — Ramzy Ajem",
+      "detail": "Part II, chapter 7, How to Pray (printed pages 26–33). External reference; all rights reserved.",
+      "url": "https://www.muslimteacher.ca/uploads/5/0/4/5/50457327/2_maliki_revealedpath_ramzyajem.pdf#page=21"
+    },
+    {
+      "id": "guiding_helper",
+      "title": "The Guiding Helper — Foundation",
+      "detail": "Song 12, Performing Prayer. External reference; unaltered duplication permission stated in the work; extraction not assumed.",
+      "url": "https://data.nur.nu/Kutub/English/Ibn-3Ashir_Guiding-Helper.pdf"
+    }
+  ],
+  "topics": [
+    {
+      "id": "prep",
+      "title": "Preparation",
+      "arabic": "الاستعداد",
+      "referenceIds": [
+        "risala",
+        "revealed_path",
+        "guiding_helper"
+      ]
+    },
+    {
+      "id": "intention",
+      "title": "Intention",
+      "arabic": "النية",
+      "referenceIds": [
+        "risala",
+        "revealed_path",
+        "guiding_helper"
+      ]
+    },
+    {
+      "id": "opening",
+      "title": "Opening takbir",
+      "arabic": "تكبيرة الإحرام",
+      "referenceIds": [
+        "risala",
+        "revealed_path",
+        "guiding_helper"
+      ]
+    },
+    {
+      "id": "standing",
+      "title": "Standing and recitation",
+      "arabic": "القيام والقراءة",
+      "referenceIds": [
+        "risala",
+        "revealed_path",
+        "guiding_helper"
+      ]
+    },
+    {
+      "id": "bowing",
+      "title": "Bowing",
+      "arabic": "الركوع",
+      "referenceIds": [
+        "risala",
+        "revealed_path",
+        "guiding_helper"
+      ]
+    },
+    {
+      "id": "rising",
+      "title": "Rising from bowing",
+      "arabic": "الرفع من الركوع",
+      "referenceIds": [
+        "risala",
+        "revealed_path",
+        "guiding_helper"
+      ]
+    },
+    {
+      "id": "prostration",
+      "title": "Prostration and sitting",
+      "arabic": "السجود والجلوس",
+      "referenceIds": [
+        "risala",
+        "revealed_path",
+        "guiding_helper"
+      ]
+    },
+    {
+      "id": "sitting",
+      "title": "Tashahhud and sittings",
+      "arabic": "التشهد والجلوس",
+      "referenceIds": [
+        "risala",
+        "revealed_path",
+        "guiding_helper"
+      ]
+    },
+    {
+      "id": "ending",
+      "title": "Ending the prayer",
+      "arabic": "التسليم",
+      "referenceIds": [
+        "risala",
+        "revealed_path",
+        "guiding_helper"
+      ]
+    },
+    {
+      "id": "sadl",
+      "title": "Sadl and qabd",
+      "arabic": "السدل والقبض",
+      "referenceIds": [
+        "risala",
+        "revealed_path",
+        "guiding_helper"
+      ]
+    },
+    {
+      "id": "qunut",
+      "title": "Qunut",
+      "arabic": "القنوت",
+      "referenceIds": [
+        "risala",
+        "revealed_path",
+        "guiding_helper"
+      ]
+    },
+    {
+      "id": "mistakes",
+      "title": "Mistakes and prostration of forgetfulness",
+      "arabic": "سجود السهو",
+      "referenceIds": [
+        "risala",
+        "revealed_path",
+        "guiding_helper"
+      ]
+    },
+    {
+      "id": "accessibility",
+      "title": "Prayer with limited mobility",
+      "arabic": "صلاة المريض",
+      "referenceIds": [
+        "risala",
+        "revealed_path",
+        "guiding_helper"
+      ]
+    },
+    {
+      "id": "congregation",
+      "title": "Congregational prayer",
+      "arabic": "صلاة الجماعة",
+      "referenceIds": [
+        "risala",
+        "revealed_path",
+        "guiding_helper"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "foundation",
+      "title": "Before prayer and core movements",
+      "subtitle": "Preparation, terminology and posture topics",
+      "topics": [
+        "prep",
+        "intention",
+        "opening",
+        "standing",
+        "bowing",
+        "rising",
+        "prostration",
+        "sitting",
+        "ending"
+      ]
+    },
+    {
+      "id": "fajr",
+      "title": "Fajr (Subh)",
+      "subtitle": "الفجر",
+      "topics": [
+        "prep",
+        "intention",
+        "opening",
+        "standing",
+        "bowing",
+        "rising",
+        "prostration",
+        "sitting",
+        "ending"
+      ]
+    },
+    {
+      "id": "dhuhr",
+      "title": "Dhuhr",
+      "subtitle": "الظهر",
+      "topics": [
+        "prep",
+        "intention",
+        "opening",
+        "standing",
+        "bowing",
+        "rising",
+        "prostration",
+        "sitting",
+        "ending"
+      ]
+    },
+    {
+      "id": "asr",
+      "title": "Asr",
+      "subtitle": "العصر",
+      "topics": [
+        "prep",
+        "intention",
+        "opening",
+        "standing",
+        "bowing",
+        "rising",
+        "prostration",
+        "sitting",
+        "ending"
+      ]
+    },
+    {
+      "id": "maghrib",
+      "title": "Maghrib",
+      "subtitle": "المغرب",
+      "topics": [
+        "prep",
+        "intention",
+        "opening",
+        "standing",
+        "bowing",
+        "rising",
+        "prostration",
+        "sitting",
+        "ending"
+      ]
+    },
+    {
+      "id": "isha",
+      "title": "Isha",
+      "subtitle": "العشاء",
+      "topics": [
+        "prep",
+        "intention",
+        "opening",
+        "standing",
+        "bowing",
+        "rising",
+        "prostration",
+        "sitting",
+        "ending"
+      ]
+    },
+    {
+      "id": "questions",
+      "title": "Common questions",
+      "subtitle": "Questions for a Maliki teacher",
+      "topics": [
+        "sadl",
+        "qunut",
+        "mistakes",
+        "accessibility",
+        "congregation"
+      ]
+    }
+  ]
+}

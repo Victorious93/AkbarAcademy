@@ -39,7 +39,8 @@ and a qualified Maliki teacher has reviewed the fiqh lessons.
 - **Time zone:** for a place typed in by hand, pick its time zone from the phone's own list (works offline).
 - **Learn tab:** four offline Arabic units (letters, sounds, marks, 20 first words) with quizzes and saved scores. Written in-house, draft until a teacher reviews them (see docs/CONTENT_REVIEW.md). Text only, no audio.
 - **'Amal of Medina guide (Learn tab):** short history guide (AI-written English, labelled "Draft, teacher review pending, not a ruling") plus a sadl evidence page. Arabic source texts are word for word from Arabic Wikisource (CC BY-SA 4.0), hash-pinned; sources not yet cleared show as "Source pending". No rulings.
-- **Not yet:** reciter audio, Ibn Ashir chapters, downloads.
+- **How to pray (Learn tab):** Maliki study outline with separate Fajr, Dhuhr, Asr, Maghrib and Isha modules, topic navigation and external references. Offline step-by-step instructions and illustrations are held until teacher review and reuse clearance. No AI-written fiqh.
+- **Not yet:** reciter audio, Ibn Ashir chapters, approved prayer-guide instructions, downloads.
 
 ## Principles
 
