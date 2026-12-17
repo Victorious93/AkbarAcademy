@@ -6,6 +6,17 @@ import java.time.ZonedDateTime
 
 /** Works out which alert comes next. Pure logic, so it can be unit tested without a phone. */
 object AlertPlanner {
+    val leads = listOf(0, 5, 10, 15, 30)
+
+    fun advance(latitude: Double, longitude: Double, method: CalculationMethod, school: AsrSchool,
+                zone: ZoneId, enabled: Set<TimeName>, after: ZonedDateTime, minutes: Int): Pair<TimeName, ZonedDateTime>? {
+        if (minutes == 0 || minutes !in leads) return null
+        val lead = minutes.toLong()
+        val prayer = next(latitude, longitude, method, school, zone, enabled - TimeName.SUNRISE,
+            after.plusMinutes(lead)) ?: return null
+        return prayer.first to prayer.second.minusMinutes(lead)
+    }
+
     /** All five prayers on, sunrise off, as the plan says. */
     val defaultEnabled: Set<TimeName> = setOf(TimeName.FAJR, TimeName.DHUHR, TimeName.ASR, TimeName.MAGHRIB, TimeName.ISHA)
 

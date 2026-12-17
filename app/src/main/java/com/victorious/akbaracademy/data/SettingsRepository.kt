@@ -36,6 +36,8 @@ data class AppSettings(
     /** Chosen time zone id, or null to use the phone's own time zone. */
     val timeZoneId: String? = null,
     /** Which times get an alert. Default: five prayers on, sunrise off. */
+    val customChannels: Set<TimeName> = emptySet(),
+    val advanceMinutes: Int = 0,
     val alertsEnabled: Set<TimeName> = AlertPlanner.defaultEnabled,
 ) {
     val hasLocation: Boolean get() = latitude != null && longitude != null
@@ -54,6 +56,8 @@ class SettingsRepository(private val context: Context) {
         val SCHOOL = stringPreferencesKey("asr_school")
         val HIJRI_OFFSET = intPreferencesKey("hijri_offset")
         val TIME_ZONE = stringPreferencesKey("time_zone")
+        val CUSTOM = stringSetPreferencesKey("custom_prayer_channels")
+        val ADVANCE = intPreferencesKey("advance_minutes")
         val ALERTS = stringSetPreferencesKey("alerts_enabled")
     }
 
@@ -70,6 +74,8 @@ class SettingsRepository(private val context: Context) {
                     ?: PrayerCalculator.defaultSchool,
                 hijriOffset = p[Keys.HIJRI_OFFSET] ?: 0,
                 timeZoneId = p[Keys.TIME_ZONE]?.takeIf { TimeZoneOptions.parse(it) != null },
+                customChannels = TimeName.entries.filter { it.name in p[Keys.CUSTOM].orEmpty() }.toSet(),
+                advanceMinutes = p[Keys.ADVANCE]?.takeIf { it in AlertPlanner.leads } ?: 0,
                 alertsEnabled = p[Keys.ALERTS]
                     ?.mapNotNull { n -> TimeName.entries.firstOrNull { it.name == n } }
                     ?.toSet()
@@ -100,6 +106,18 @@ class SettingsRepository(private val context: Context) {
     /** Pass null to go back to the phone's own time zone. */
     suspend fun setTimeZone(id: String?) {
         context.dataStore.edit { if (id == null) it.remove(Keys.TIME_ZONE) else it[Keys.TIME_ZONE] = id }
+    }
+
+    suspend fun setCustomChannel(name: TimeName, enabled: Boolean) {
+        context.dataStore.edit {
+            val current = it[Keys.CUSTOM].orEmpty()
+            it[Keys.CUSTOM] = if (enabled) current + name.name else current - name.name
+        }
+    }
+
+    suspend fun setAdvance(minutes: Int) {
+        require(minutes in AlertPlanner.leads)
+        context.dataStore.edit { it[Keys.ADVANCE] = minutes }
     }
 
     suspend fun setAlertEnabled(name: TimeName, enabled: Boolean) {
