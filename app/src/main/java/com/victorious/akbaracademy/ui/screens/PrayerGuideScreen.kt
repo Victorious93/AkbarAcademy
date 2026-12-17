@@ -1,5 +1,8 @@
 package com.victorious.akbaracademy.ui.screens
 
+import com.victorious.akbaracademy.quran.QuranBook
+import com.victorious.akbaracademy.learn.MedinaContent
+import androidx.compose.runtime.key
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -45,7 +48,7 @@ fun PrayerGuideEntryCard(onOpen: () -> Unit) {
     NightCard {
         Text("How to pray", color = NeonGreen, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         Text("Maliki school • Five daily prayers", color = TextBright)
-        Text("Study outline and external references; offline instructions await teacher review.", color = Cyan, style = MaterialTheme.typography.bodySmall)
+        Text("Study Quran passages and Arabic reports offline. Prayer instructions await teacher review.", color = Cyan, style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(10.dp))
         Button(onClick = onOpen, colors = ButtonDefaults.buttonColors(containerColor = NeonGreen, contentColor = Night)) {
             Text("Open prayer guide")
@@ -54,7 +57,7 @@ fun PrayerGuideEntryCard(onOpen: () -> Unit) {
 }
 
 @Composable
-fun PrayerGuideScreen(onExit: () -> Unit) {
+fun PrayerGuideScreen(book: QuranBook?, medina: MedinaContent?, onExit: () -> Unit) {
     val context = LocalContext.current
     val loaded by produceState<Result<PrayerGuide>?>(initialValue = null, context) {
         value = runCatching { PrayerGuideAssets.load(context) }
@@ -83,6 +86,7 @@ fun PrayerGuideScreen(onExit: () -> Unit) {
 
     val selectedStep = step
     val topic = if (module != null && selectedStep != null) module.topics.getOrNull(selectedStep)?.let(guide::topic) else null
+    key(moduleId, step) {
     LazyColumn(
         Modifier.fillMaxSize().padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -106,7 +110,7 @@ fun PrayerGuideScreen(onExit: () -> Unit) {
                     SectionTitle(entry.title)
                     Text(entry.subtitle, color = TextBright)
                     val count = entry.topics.count { guide.lesson(entry.id, it) != null }
-                    Text("$count of ${entry.topics.size} topics have review metadata", color = Muted, style = MaterialTheme.typography.bodySmall)
+                    if (count > 0) Text("$count reviewed lessons", color = Muted)
                     OutlinedButton(onClick = { moduleId = entry.id; step = null }) { Text("Browse topics", color = Cyan) }
                 }
             }
@@ -114,7 +118,8 @@ fun PrayerGuideScreen(onExit: () -> Unit) {
             items(guide.sources, key = { it.id }) { ReferenceCard(it) }
         } else if (topic == null) {
             item {
-                Text("Topic index for teacher-reviewed lessons; not a prescription of prayer order.", color = Cyan, style = MaterialTheme.typography.bodySmall)
+                Text("Choose a topic to study. This index does not specify prayer order.", color = Cyan)
+                PrayerReading(module.id, guide.sources.first { it.id == "risala" })
             }
             items(module.topics, key = { it }) { id ->
                 val t = guide.topic(id)
@@ -133,7 +138,7 @@ fun PrayerGuideScreen(onExit: () -> Unit) {
                     Text(topic.arabic, fontFamily = AmiriQuran, fontSize = 32.sp, color = NeonGreen)
                     if (lesson == null) {
                         Text("Awaiting teacher's instruction", color = Cyan, fontWeight = FontWeight.SemiBold)
-                        Text("No religious instructions or illustrations are bundled for this topic yet. The references below are for reading with a qualified teacher.", color = TextBright)
+                        Text("Use these study materials with a Maliki teacher.", color = TextBright)
                     } else {
                         Text(lesson.body, color = TextBright)
                         lesson.arabicRecitation?.let { Text(it, fontFamily = AmiriQuran, fontSize = 28.sp, color = TextBright) }
@@ -151,9 +156,11 @@ fun PrayerGuideScreen(onExit: () -> Unit) {
                     OutlinedButton(onClick = { step = selectedStep!! + 1 }, enabled = selectedStep!! < module.topics.lastIndex) { Text("Next") }
                 }
             }
+            item { StudyMaterial(topic.id, book, medina) }
             items(guide.sources.filter { it.id in topic.referenceIds }, key = { it.id }) { ReferenceCard(it) }
         }
         item { Spacer(Modifier.height(16.dp)) }
+    }
     }
 }
 

@@ -180,7 +180,7 @@ fun SadlView(m: MedinaContent, vm: LearnViewModel) {
 }
 
 @Composable
-private fun SourceCard(item: SourceItem, text: String?) {
+internal fun SourceCard(item: SourceItem, text: String?) {
     val uri = LocalUriHandler.current
     NightCard {
         Text(item.slotLabel, color = if (item.isPending) Cyan else Muted, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
