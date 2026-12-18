@@ -39,8 +39,9 @@ jobs:
           git archive HEAD | tar -x -C "$scratch"
           rm -rf -- "$scratch/app/src/main/assets/adhan"
           python3 scripts/android-adhan-preference-smoke.py fixtures "$scratch/app/src/main/assets/adhan"
-          (cd "$scratch" && ./gradlew --no-daemon assembleDebug)
+          (cd "$scratch" && ./gradlew --no-daemon assembleDebug assembleDebugAndroidTest)
           printf 'AKBAR_FIXTURE_APK=%s\n' "$scratch/app/build/outputs/apk/debug/app-debug.apk" >> "$GITHUB_ENV"
+          printf 'AKBAR_FIXTURE_TEST_APK=%s\n' "$scratch/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk" >> "$GITHUB_ENV"
 
       - name: Enable KVM on the disposable runner
         run: |
@@ -59,7 +60,10 @@ jobs:
           disable-animations: true
           script: >-
             python3 scripts/android-smoke.py app/build/outputs/apk/debug/app-debug.apk &&
-            python3 scripts/android-adhan-preference-smoke.py smoke "$AKBAR_FIXTURE_APK" app/build/outputs/apk/debug/app-debug.apk
+            python3 scripts/android-adhan-preference-smoke.py smoke "$AKBAR_FIXTURE_APK" app/build/outputs/apk/debug/app-debug.apk &&
+            adb -e install -r "$AKBAR_FIXTURE_TEST_APK" &&
+            adb -e shell am instrument -w com.victorious.akbaracademy.test/com.victorious.akbaracademy.AdhanProviderSmoke |
+            grep -F "Verified strict adhan fixture descriptor access."
 
       - name: Record APK checksum and tested source revision
         working-directory: app/build/outputs/apk/debug

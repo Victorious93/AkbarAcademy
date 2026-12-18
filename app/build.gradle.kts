@@ -13,6 +13,7 @@ android {
 
     defaultConfig {
         applicationId = "com.victorious.akbaracademy"
+        testInstrumentationRunner = "com.victorious.akbaracademy.AdhanProviderSmoke"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
