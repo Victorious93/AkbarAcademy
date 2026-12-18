@@ -58,6 +58,14 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    internal fun setZipLocation(place: com.victorious.akbaracademy.location.UsZipPlace) {
+        if (_locating.value) return
+        viewModelScope.launch {
+            repo.setLocation(place.latitude, place.longitude, LocationSource.US_ZIP, place.zip)
+            _message.value = "Prayer location saved for ZIP ${place.zip}."
+        }
+    }
+
     /** Returns an error message, or null if saved. */
     fun setManualLocation(latText: String, lonText: String): String? {
         val lat = latText.trim().replace(',', '.').toDoubleOrNull()

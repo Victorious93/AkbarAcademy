@@ -24,7 +24,7 @@ import kotlinx.coroutines.flow.map
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "akbar_settings")
 
-enum class LocationSource { DEVICE, MANUAL }
+enum class LocationSource { DEVICE, MANUAL, US_ZIP }
 
 data class AppSettings(
     val latitude: Double? = null,
@@ -39,6 +39,7 @@ data class AppSettings(
     val customChannels: Set<TimeName> = emptySet(),
     val advanceMinutes: Int = 0,
     val alertsEnabled: Set<TimeName> = AlertPlanner.defaultEnabled,
+    val locationZip: String? = null,
 ) {
     val hasLocation: Boolean get() = latitude != null && longitude != null
 
@@ -52,6 +53,7 @@ class SettingsRepository(private val context: Context) {
         val LAT = doublePreferencesKey("latitude")
         val LON = doublePreferencesKey("longitude")
         val SOURCE = stringPreferencesKey("location_source")
+        val ZIP = stringPreferencesKey("location_zip")
         val METHOD = stringPreferencesKey("calc_method")
         val SCHOOL = stringPreferencesKey("asr_school")
         val HIJRI_OFFSET = intPreferencesKey("hijri_offset")
@@ -65,6 +67,7 @@ class SettingsRepository(private val context: Context) {
         .catch { e -> if (e is IOException) emit(emptyPreferences()) else throw e }
         .map { p ->
             AppSettings(
+                locationZip = p[Keys.ZIP]?.takeIf { p[Keys.SOURCE] == LocationSource.US_ZIP.name },
                 latitude = p[Keys.LAT],
                 longitude = p[Keys.LON],
                 locationSource = p[Keys.SOURCE]?.let { s -> LocationSource.entries.firstOrNull { it.name == s } },
@@ -83,11 +86,12 @@ class SettingsRepository(private val context: Context) {
             )
         }
 
-    suspend fun setLocation(latitude: Double, longitude: Double, source: LocationSource) {
+    suspend fun setLocation(latitude: Double, longitude: Double, source: LocationSource, zip: String? = null) {
         context.dataStore.edit {
             it[Keys.LAT] = latitude
             it[Keys.LON] = longitude
             it[Keys.SOURCE] = source.name
+            if (source == LocationSource.US_ZIP && zip != null) it[Keys.ZIP] = zip else it.remove(Keys.ZIP)
         }
     }
 

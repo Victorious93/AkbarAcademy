@@ -74,6 +74,7 @@ fun SettingsScreen(settings: AppSettings, vm: MainViewModel, locating: Boolean) 
     val context = LocalContext.current
     var latText by rememberSaveable { mutableStateOf("") }
     var lonText by rememberSaveable { mutableStateOf("") }
+    var showZip by rememberSaveable { mutableStateOf(false) }
     var showCoordinates by rememberSaveable { mutableStateOf(false) }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
 
@@ -113,6 +114,7 @@ fun SettingsScreen(settings: AppSettings, vm: MainViewModel, locating: Boolean) 
             val sourceText = when (settings.locationSource) {
                 LocationSource.DEVICE -> "From this phone's location"
                 LocationSource.MANUAL -> "Entered by hand"
+                LocationSource.US_ZIP -> settings.locationZip?.let { "U.S. ZIP $it" } ?: "U.S. ZIP area"
                 null -> "Not set yet"
             }
             Text(sourceText, color = Muted, style = MaterialTheme.typography.bodySmall)
@@ -131,6 +133,10 @@ fun SettingsScreen(settings: AppSettings, vm: MainViewModel, locating: Boolean) 
                 colors = ButtonDefaults.buttonColors(containerColor = NeonGreen, contentColor = Night),
             ) { Text(if (locating) "Finding you..." else if (settings.hasLocation) "Refresh phone location" else "Use my current location") }
             Spacer(Modifier.height(12.dp))
+            OutlinedButton(onClick = { showZip = !showZip }, enabled = !locating) {
+                Text(if (showZip) "Hide U.S. ZIP search" else "Enter U.S. ZIP code", color = NeonGreen)
+            }
+            if (showZip) ZipLocationPicker(settings, vm, locating, fieldColors) { showZip = false }
             TextButton(onClick = { showCoordinates = !showCoordinates }, enabled = !locating) {
                 Text(if (showCoordinates) "Hide manual coordinates" else "Enter coordinates manually", color = Cyan)
             }
@@ -275,7 +281,7 @@ private fun TimeZoneCard(
         )
         Spacer(Modifier.height(4.dp))
         Text(
-            "If a saved time zone doesn’t match your prayer location, change it here. Phone location does not replace a time zone you chose.",
+            "If this time zone doesn’t match your prayer location, change it here. Neither ZIP nor phone location changes your time zone automatically.",
             color = Muted,
             style = MaterialTheme.typography.bodySmall,
         )
