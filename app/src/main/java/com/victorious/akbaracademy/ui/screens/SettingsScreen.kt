@@ -74,6 +74,8 @@ fun SettingsScreen(settings: AppSettings, vm: MainViewModel, locating: Boolean) 
     val context = LocalContext.current
     var latText by rememberSaveable { mutableStateOf("") }
     var lonText by rememberSaveable { mutableStateOf("") }
+    var showZip by rememberSaveable { mutableStateOf(false) }
+    var showCoordinates by rememberSaveable { mutableStateOf(false) }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
 
     LaunchedEffect(settings.latitude, settings.longitude) {
@@ -108,13 +110,16 @@ fun SettingsScreen(settings: AppSettings, vm: MainViewModel, locating: Boolean) 
         Text("Settings", color = NeonGreen, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
 
         NightCard {
-            SectionTitle("Location")
+            SectionTitle("Prayer location")
             val sourceText = when (settings.locationSource) {
                 LocationSource.DEVICE -> "From this phone's location"
                 LocationSource.MANUAL -> "Entered by hand"
+                LocationSource.US_ZIP -> settings.locationZip?.let { "U.S. ZIP $it" } ?: "U.S. ZIP area"
                 null -> "Not set yet"
             }
             Text(sourceText, color = Muted, style = MaterialTheme.typography.bodySmall)
+            Text("Time zone: ${settings.zone.id}", color = TextBright)
+            Text("Use this phone's location where you pray. If you’re traveling, refresh after you arrive.", color = Muted)
             Spacer(Modifier.height(10.dp))
             Button(
                 onClick = {
@@ -126,33 +131,41 @@ fun SettingsScreen(settings: AppSettings, vm: MainViewModel, locating: Boolean) 
                 },
                 enabled = !locating,
                 colors = ButtonDefaults.buttonColors(containerColor = NeonGreen, contentColor = Night),
-            ) { Text(if (locating) "Finding you..." else "Use my location") }
+            ) { Text(if (locating) "Finding you..." else if (settings.hasLocation) "Refresh phone location" else "Use my current location") }
             Spacer(Modifier.height(12.dp))
-            Text("Or enter it by hand:", color = TextBright)
-            Spacer(Modifier.height(6.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
-                    value = latText,
-                    onValueChange = { latText = it },
-                    label = { Text("Latitude") },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    colors = fieldColors,
-                    modifier = Modifier.weight(1f),
-                )
-                OutlinedTextField(
-                    value = lonText,
-                    onValueChange = { lonText = it },
-                    label = { Text("Longitude") },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    colors = fieldColors,
-                    modifier = Modifier.weight(1f),
-                )
+            OutlinedButton(onClick = { showZip = !showZip }, enabled = !locating) {
+                Text(if (showZip) "Hide U.S. ZIP search" else "Enter U.S. ZIP code", color = NeonGreen)
             }
-            Spacer(Modifier.height(8.dp))
-            OutlinedButton(onClick = { error = vm.setManualLocation(latText, lonText) }) {
-                Text("Save location", color = NeonGreen)
+            if (showZip) ZipLocationPicker(settings, vm, locating, fieldColors) { showZip = false }
+            TextButton(onClick = { showCoordinates = !showCoordinates }, enabled = !locating) {
+                Text(if (showCoordinates) "Hide manual coordinates" else "Enter coordinates manually", color = Cyan)
+            }
+            if (showCoordinates) {
+                Spacer(Modifier.height(6.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = latText,
+                        onValueChange = { latText = it },
+                        label = { Text("Latitude") },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                        colors = fieldColors,
+                        modifier = Modifier.weight(1f),
+                    )
+                    OutlinedTextField(
+                        value = lonText,
+                        onValueChange = { lonText = it },
+                        label = { Text("Longitude") },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                        colors = fieldColors,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+                Spacer(Modifier.height(8.dp))
+                OutlinedButton(onClick = { error = vm.setManualLocation(latText, lonText) }, enabled = !locating) {
+                    Text("Save location", color = NeonGreen)
+                }
             }
             error?.let {
                 Spacer(Modifier.height(6.dp))
@@ -268,7 +281,7 @@ private fun TimeZoneCard(
         )
         Spacer(Modifier.height(4.dp))
         Text(
-            "If you typed in a place in another time zone, pick that zone here so prayer times and alerts match the place.",
+            "If this time zone doesn’t match your prayer location, change it here. Neither ZIP nor phone location changes your time zone automatically.",
             color = Muted,
             style = MaterialTheme.typography.bodySmall,
         )
