@@ -15,6 +15,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.victorious.akbaracademy.data.AppSettings
 import com.victorious.akbaracademy.location.UsZipIndex
 import com.victorious.akbaracademy.ui.MainViewModel
@@ -40,9 +41,17 @@ internal fun ZipLocationPicker(
     }
     val index = loaded?.getOrNull()
     val match = index?.find(zip)
+    val saveError by vm.zipSaveError.collectAsStateWithLifecycle()
+    if (match != null) saveError?.let { Text(it, color = Cyan) }
     OutlinedTextField(
         value = zip,
-        onValueChange = { if (it.length <= 5 && it.all { ch -> ch in '0'..'9' }) zip = it },
+        onValueChange = {
+            if (it.length <= 5 && it.all { ch -> ch in '0'..'9' }) {
+                zip = it
+                vm.clearZipSaveError()
+            }
+        },
+        enabled = !locating,
         label = { Text("5-digit U.S. ZIP code") },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
         singleLine = true,
@@ -57,7 +66,7 @@ internal fun ZipLocationPicker(
             Text("Prayer times will use ${settings.zone.id}. If this ZIP is in another time zone, change it under Time zone.", color = Muted)
             OutlinedButton(
                 enabled = !locating,
-                onClick = { vm.setZipLocation(match); onSaved() },
+                onClick = { vm.setZipLocation(match, onSaved) },
             ) { Text("Use this ZIP") }
         }
         zip.length == 5 -> Text("ZIP not in the offline Census map. Try phone location or manual coordinates.", color = Cyan)

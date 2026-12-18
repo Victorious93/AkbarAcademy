@@ -59,6 +59,9 @@ def main(apk):
         adb("shell", "input", "tap", *find("Use this ZIP"))
         find("Could not save this ZIP. Your previous location was not changed.")
         find("ZIP 02108 area found. This uses an approximate point, not your address.")
+    except AssertionError:
+        print(adb("logcat", "-d", "-s", "AndroidRuntime:E"), flush=True)
+        raise
     finally:
         adb("shell", "run-as", PACKAGE, "chmod", "700", "files/datastore")
     adb("shell", "input", "tap", *find("Use this ZIP"))
