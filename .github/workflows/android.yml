@@ -64,7 +64,7 @@ jobs:
             adb -e install -r "$AKBAR_FIXTURE_TEST_APK" &&
             (result="$(adb -e shell am instrument -w com.victorious.akbaracademy.test/com.victorious.akbaracademy.AdhanProviderSmoke 2>&1)";
             code=$?; printf '%s\n' "$result";
-            [ "$code" -eq 0 ] && printf '%s\n' "$result" | grep -F "Verified strict adhan fixture descriptor access.")
+            [ "$code" -eq 0 ] && printf '%s\n' "$result" | grep -F "Verified silent notification-channel preflight.")
 
       - name: Record APK checksum and tested source revision
         working-directory: app/build/outputs/apk/debug

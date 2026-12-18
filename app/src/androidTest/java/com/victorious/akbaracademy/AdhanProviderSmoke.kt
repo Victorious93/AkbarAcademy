@@ -2,6 +2,9 @@ package com.victorious.akbaracademy
 
 import android.app.Activity
 import android.app.Instrumentation
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.media.AudioAttributes
 import android.net.Uri
 import android.os.Bundle
 import java.io.FileNotFoundException
@@ -37,9 +40,30 @@ class AdhanProviderSmoke : Instrumentation() {
             rejects(identity + "?alias=true", "r")
             rejects(identity.replace("fixture_5", "fixture_4"), "r")
             rejects(identity.replace(hash, "0".repeat(64)), "r")
-            finish(Activity.RESULT_OK, Bundle().apply { putString("stream", "Verified strict adhan fixture descriptor access.") })
+            verifyChannel(Uri.parse(identity))
+            finish(Activity.RESULT_OK, Bundle().apply {
+                putString("stream", "Verified strict adhan fixture descriptor access. Verified silent notification-channel preflight.")
+            })
         } catch (failure: Exception) {
             finish(Activity.RESULT_CANCELED, Bundle().apply { putString("stream", "Adhan fixture descriptor failed: $failure") })
+        }
+    }
+    private fun verifyChannel(uri: Uri) {
+        val manager = checkNotNull(targetContext.getSystemService(NotificationManager::class.java))
+        val attrs = AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+            .build()
+        val fixture = NotificationChannel("adhan_ci_fixture_preflight", "CI fixture only", NotificationManager.IMPORTANCE_DEFAULT)
+        fixture.setSound(uri, attrs)
+        try {
+            manager.createNotificationChannel(fixture)
+            val stored = checkNotNull(manager.getNotificationChannel(fixture.id)) { "Fixture channel was not registered" }
+            check(stored.sound == uri) { "Android replaced or refused the fixture URI: ${stored.sound}" }
+            check(!stored.canBypassDnd()) { "A fixture channel must not bypass Do Not Disturb" }
+            check(stored.audioAttributes?.usage == AudioAttributes.USAGE_NOTIFICATION)
+        } finally {
+            manager.deleteNotificationChannel(fixture.id)
         }
     }
 }
