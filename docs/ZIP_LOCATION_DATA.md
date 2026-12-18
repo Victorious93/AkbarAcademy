@@ -5,7 +5,7 @@ Akbar Academy packages representative latitude and longitude points from the U.S
 To regenerate from the [official source archive](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_zcta_national.zip):
 
 ```sh
-python3 scripts/import-zcta.py 2025_Gaz_zcta_national.zip app/src/main/assets/location/us-zcta-2025.bin.gz
+python3 scripts/import-zcta.py 2025_Gaz_zcta_national.zip app/src/main/assets/location/us-zcta-2025.zcta
 ```
 
-The importer checks the archive checksum and validates the source rows. Output is gzip with a zero timestamp, a big-endian row count, and sorted triples of ZIP as an integer, latitude in microdegrees, and longitude in microdegrees. In the UI, ZIP values remain five digits, including leading zeroes.
+The importer checks the archive checksum and validates the source rows. The asset uses a `.zcta` extension to preserve the gzip payload in Android packaging. Output is gzip with a zero timestamp, a big-endian row count, and sorted triples of ZIP as an integer, latitude in microdegrees, and longitude in microdegrees. In the UI, ZIP values remain five digits, including leading zeroes.

@@ -4,6 +4,7 @@ import subprocess
 import sys
 import time
 import xml.etree.ElementTree as ET
+import zipfile
 
 PACKAGE = "com.victorious.akbaracademy"
 
@@ -37,6 +38,10 @@ def find(label):
 
 
 def main(apk):
+    with zipfile.ZipFile(apk) as archive:
+        with archive.open("assets/location/us-zcta-2025.zcta") as asset:
+            if asset.read(2) != b"\x1f\x8b":
+                raise AssertionError("The APK ZIP index is missing its gzip header.")
     adb("install", apk)
     adb("shell", "am", "start", "-W", "-n", PACKAGE + "/.MainActivity")
     find("Akbar Academy")

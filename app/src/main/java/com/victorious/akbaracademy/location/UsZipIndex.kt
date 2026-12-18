@@ -19,7 +19,7 @@ internal class UsZipIndex private constructor(
     }
 
     companion object {
-        const val ASSET = "location/us-zcta-2025.bin.gz"
+        const val ASSET = "location/us-zcta-2025.zcta"
 
         fun load(input: InputStream): UsZipIndex = DataInputStream(GZIPInputStream(input).buffered()).use { data ->
             val count = data.readInt()
