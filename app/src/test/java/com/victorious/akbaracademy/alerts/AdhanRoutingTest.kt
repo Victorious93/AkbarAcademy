@@ -11,22 +11,22 @@ class AdhanRoutingTest {
 
     private fun route(
         prayer: TimeName = TimeName.DHUHR,
-        id: String? = "standard",
+        selection: String? = AdhanSelection.bind(TimeName.DHUHR, standard),
         advance: Int = 0,
         enabled: Boolean = true,
         allowed: Boolean = true,
     ) = AdhanRouting.trackFor(
         prayer, advance, if (enabled) setOf(prayer) else emptySet(), allowed,
-        if (id == null) emptyMap() else mapOf(prayer to id), listOf(standard, fajr),
+        if (selection == null) emptyMap() else mapOf(prayer to selection), listOf(standard, fajr),
     )
 
     @Test fun routesOnlyMatchingExplicitAssignments() {
         assertEquals(standard, route())
-        assertEquals(fajr, route(TimeName.FAJR, "fajr"))
+        assertEquals(fajr, route(TimeName.FAJR, AdhanSelection.bind(TimeName.FAJR, fajr)))
         assertNull(route(TimeName.FAJR))
-        assertNull(route(id = "fajr"))
-        assertNull(route(id = "missing"))
-        assertNull(route(id = null))
+        assertNull(route(selection = AdhanSelection.bind(TimeName.FAJR, fajr)))
+        assertNull(route(selection = "missing"))
+        assertNull(route(selection = null))
     }
 
     @Test fun neverRoutesUnwantedFullAdhan() {

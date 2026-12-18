@@ -11,6 +11,8 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.batoulapps.adhan2.CalculationMethod
+import com.victorious.akbaracademy.alerts.AdhanSelection
+import com.victorious.akbaracademy.alerts.AdhanTrack
 import com.victorious.akbaracademy.prayer.AsrSchool
 import com.victorious.akbaracademy.prayer.AlertPlanner
 import com.victorious.akbaracademy.prayer.PrayerCalculator
@@ -40,6 +42,7 @@ data class AppSettings(
     val advanceMinutes: Int = 0,
     val alertsEnabled: Set<TimeName> = AlertPlanner.defaultEnabled,
     val locationZip: String? = null,
+    internal val adhanSelections: Map<TimeName, String> = emptyMap(),
 ) {
     val hasLocation: Boolean get() = latitude != null && longitude != null
 
@@ -61,6 +64,7 @@ class SettingsRepository(private val context: Context) {
         val CUSTOM = stringSetPreferencesKey("custom_prayer_channels")
         val ADVANCE = intPreferencesKey("advance_minutes")
         val ALERTS = stringSetPreferencesKey("alerts_enabled")
+        fun adhan(prayer: TimeName) = stringPreferencesKey("adhan_recording_" + prayer.name)
     }
 
     val settings: Flow<AppSettings> = context.dataStore.data
@@ -78,6 +82,9 @@ class SettingsRepository(private val context: Context) {
                 hijriOffset = p[Keys.HIJRI_OFFSET] ?: 0,
                 timeZoneId = p[Keys.TIME_ZONE]?.takeIf { TimeZoneOptions.parse(it) != null },
                 customChannels = TimeName.entries.filter { it.name in p[Keys.CUSTOM].orEmpty() }.toSet(),
+                adhanSelections = TimeName.entries.filter { it.isPrayer }.mapNotNull { prayer ->
+                    p[Keys.adhan(prayer)]?.let { prayer to it }
+                }.toMap(),
                 advanceMinutes = p[Keys.ADVANCE]?.takeIf { it in AlertPlanner.leads } ?: 0,
                 alertsEnabled = p[Keys.ALERTS]
                     ?.mapNotNull { n -> TimeName.entries.firstOrNull { it.name == n } }
@@ -116,6 +123,15 @@ class SettingsRepository(private val context: Context) {
         context.dataStore.edit {
             val current = it[Keys.CUSTOM].orEmpty()
             it[Keys.CUSTOM] = if (enabled) current + name.name else current - name.name
+        }
+    }
+
+    internal suspend fun setAdhanSelection(prayer: TimeName, track: AdhanTrack?) {
+        if (!prayer.isPrayer) return
+        val value = if (track == null) null else AdhanSelection.bind(prayer, track) ?: return
+        context.dataStore.edit { preferences ->
+            val key = Keys.adhan(prayer)
+            if (value == null) preferences.remove(key) else preferences[key] = value
         }
     }
 

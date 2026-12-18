@@ -35,3 +35,14 @@ A recording's type must be reviewed before inclusion. Fajr only accepts a Fajr r
 ## Source review checkpoint
 
 Commons file history confirms original uploader declarations for Aishatu98 (15 July 2026, 21:28 UTC) and Adam-synagda (1 May 2022, 21:40 UTC), both CC0. These are strong shortlist candidates, but the pages do not classify Fajr or verify completeness. The original ejaz215 Freesound page could not be verified in this check; the Commons copy alone is not used for release clearance. No audio is cleared by this checkpoint.
+
+### Original file checks
+
+These two public originals were downloaded for review and decoded end to end without an FFmpeg error. This verifies the format and bytes, **not** completeness, prayer type, performance rights beyond the source declaration, or suitability. Neither is bundled.
+
+| Source | Original bytes | Duration | Format | SHA-256 |
+| --- | ---: | ---: | --- | --- |
+| [Aishatu98](https://upload.wikimedia.org/wikipedia/commons/a/a9/Muslim_calling_to_prayer.ogg) | 820174 | 102.400 s | Ogg Vorbis, mono | `3b350bc210d657727578ed977e32323c06b63c2088c3ebcea9fc9afb7d487702` |
+| [Adam-synagda](https://upload.wikimedia.org/wikipedia/commons/b/b0/Beautiful_adhan.ogg) | 1229032 | 154.018 s | Ogg Vorbis, stereo | `35fe06b08fe80505c550c33fed8a783fa9901ddc81ac884958b4be048f5b2a79` |
+
+An opt-in is pinned to the prayer, recording ID and exact packaged checksum. Replacing a recording must not inherit a previous opt-in. The local settings schema is ready for that binding, but neither Settings nor the alarm receiver uses it yet.

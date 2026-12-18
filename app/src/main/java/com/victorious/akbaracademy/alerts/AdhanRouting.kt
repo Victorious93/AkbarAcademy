@@ -13,8 +13,6 @@ internal object AdhanRouting {
         catalog: List<AdhanTrack>,
     ): AdhanTrack? {
         if (leadMinutes != 0 || !prayer.isPrayer || prayer !in enabled || !notificationsAllowed) return null
-        val id = selected[prayer] ?: return null
-        val kind = if (prayer == TimeName.FAJR) AdhanKind.FAJR else AdhanKind.STANDARD
-        return catalog.singleOrNull { it.id == id && it.kind == kind }
+        return AdhanSelection.find(prayer, selected[prayer], catalog)
     }
 }
