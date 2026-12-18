@@ -97,6 +97,68 @@ def verify_foreground_timezone():
     raise AssertionError(f"Fajr did not follow the phone time zone: before={before}, after={after}, expected={expected}.")
 
 
+def prayer_alarm_windows():
+    """Inspect only pending alarms, not history or delivery statistics."""
+    dump = adb("shell", "dumpsys", "alarm")
+    lines = dump.splitlines()
+    start = next((i for i, line in enumerate(lines)
+                  if re.fullmatch(r"\s*\d+ pending alarms:\s*", line)), None)
+    if start is None:
+        headers = [line.strip() for line in lines if "pending alarm" in line.lower()]
+        raise AssertionError(f"Unrecognized Android alarm-store header: {headers!r}")
+    section = []
+    indent = len(lines[start]) - len(lines[start].lstrip())
+    for line in lines[start + 1:]:
+        if not line.strip() or len(line) - len(line.lstrip()) <= indent:
+            break
+        section.append(line)
+    records = re.split(r"(?m)^\s*(?:RTC_WAKEUP|RTC|ELAPSED_WAKEUP|ELAPSED)\s+#\d+:", "\n".join(section))
+    windows = []
+    for record in records:
+        if not re.search(r"(?m)^\s*tag=[^\n]*" + re.escape(PACKAGE + ".PRAYER_ALARM") + r"\s*$", record):
+            continue
+        window = re.search(r"\bwindow=(\S+)", record)
+        if window is None:
+            raise AssertionError(f"Prayer alarm has no window field: {record.strip()!r}")
+        windows.append(window.group(1))
+    return windows
+
+
+def wait_for_prayer_alarm(label, predicate):
+    deadline = time.monotonic() + 15
+    while True:
+        windows = prayer_alarm_windows()
+        if predicate(windows):
+            print(f"{label}: {windows!r}", flush=True)
+            return
+        if time.monotonic() >= deadline:
+            raise AssertionError(f"{label}: unexpected pending prayer alarm windows {windows!r}")
+        time.sleep(1)
+
+
+def verify_alarm_permission_recovery():
+    def access(mode):
+        adb("shell", "cmd", "appops", "set", PACKAGE, "SCHEDULE_EXACT_ALARM", mode)
+
+    def one_exact(windows):
+        return len(windows) == 1 and windows[0] in {"0", "0ms"}
+
+    try:
+        access("allow")
+        wait_for_prayer_alarm("Exact alarm granted: one pending prayer slot", one_exact)
+        access("ignore")
+        wait_for_prayer_alarm("Exact alarm revoked: previous slot removed", lambda windows: not windows)
+        adb("shell", "am", "start", "-W", "-n", PACKAGE + "/.MainActivity")
+        wait_for_prayer_alarm("Reopened without exact access: one inexact prayer slot",
+                              lambda windows: len(windows) == 1 and not one_exact(windows))
+        adb("shell", "input", "keyevent", "3")  # Home; let Android's grant broadcast do the work.
+        access("allow")
+        wait_for_prayer_alarm("Exact access restored: one replacement prayer slot", one_exact)
+        print("Verified prayer alarm registration through exact-access revoke, reopen, and regrant.")
+    finally:
+        access("default")
+
+
 def main(apk):
     old_zone = adb("shell", "getprop", "persist.sys.timezone").strip()
     try:
@@ -149,6 +211,7 @@ def verify_app(apk):
     find("‹ Back to Learn")
     find("Browse topics")
     print("Verified Today → Learn → Maliki prayer study outline.")
+    verify_alarm_permission_recovery()
 
 
 if __name__ == "__main__":
