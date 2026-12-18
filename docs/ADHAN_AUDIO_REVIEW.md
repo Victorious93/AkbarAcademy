@@ -60,3 +60,7 @@ For a future Android sound route, `AdhanSoundIdentity` builds a canonical versio
 
 - [Masmaa's morning recording in Cairo](https://www.masmaa.org/en/audio/morning-call-to-prayer-in-cairo) is marked CC0, but “morning” does not prove that the recording is a complete Fajr call. Verify provenance and wording before use.
 - [Masmaa's Almaty Fajr recording](https://www.masmaa.org/en/archive?tag=call+to+prayer) is explicitly described as starting after the call began. Exclude it from the five full recitations.
+
+### Prayer-specific selection in the draft
+
+Both a Fajr recording and a standard recording are required in the same five-track catalog. Settings shows no preview or preferences unless every packaged recording verifies. With a verified catalog, users can preview tracks independently of saving a preference, choose a compatible recording for each of the five prayers, or reset that preference. Selecting or previewing does not change the current Android sound. Delivery, mute behavior, and physical-device playback remain separate acceptance gates.

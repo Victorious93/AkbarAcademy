@@ -56,6 +56,7 @@ internal object AdhanCatalog {
         if (tracks.map { it.id }.toSet().size != 5 || tracks.map { it.sha256 }.toSet().size != 5 ||
             tracks.map { it.name.lowercase() }.toSet().size != 5
         ) return emptyList()
+        if (AdhanKind.entries.any { kind -> tracks.none { it.kind == kind } }) return emptyList()
         return tracks
     }
 }

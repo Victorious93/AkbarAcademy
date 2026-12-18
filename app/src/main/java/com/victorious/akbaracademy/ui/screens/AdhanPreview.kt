@@ -5,6 +5,7 @@ import android.media.MediaPlayer
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -16,13 +17,19 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.victorious.akbaracademy.alerts.AdhanCatalog
 import com.victorious.akbaracademy.alerts.AdhanTrack
+import com.victorious.akbaracademy.alerts.AdhanSelection
+import com.victorious.akbaracademy.data.AppSettings
+import com.victorious.akbaracademy.prayer.TimeName
 import com.victorious.akbaracademy.ui.theme.Cyan
 import com.victorious.akbaracademy.ui.theme.Muted
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 @Composable
-internal fun AdhanPreviewOptions() {
+internal fun AdhanPreviewOptions(
+    settings: AppSettings,
+    onSelection: (TimeName, AdhanTrack?) -> Unit,
+) {
     val assets = LocalContext.current.assets
     val tracks by produceState(emptyList<AdhanTrack>(), assets) {
         value = withContext(Dispatchers.IO) {
@@ -88,4 +95,26 @@ internal fun AdhanPreviewOptions() {
         }) { Text(if (playing == track.id) "Stop preview" else "Preview ${track.name}", color = Cyan) }
     }
     if (error) Text("Could not play this recording.", color = Cyan)
+
+    SectionTitle("Recording preferences")
+    Text("Saved for each prayer. The current build still uses your Android notification sound.", color = Muted)
+    var editing by rememberSaveable { mutableStateOf<String?>(null) }
+    TimeName.entries.filter { it.isPrayer }.forEach { prayer ->
+        val current = AdhanSelection.find(prayer, settings.adhanSelections[prayer], tracks)
+        OutlinedButton(onClick = {
+            editing = if (editing == prayer.name) null else prayer.name
+        }) { Text("${prayer.english}: ${current?.name ?: "Phone notification sound"}") }
+        if (editing == prayer.name) {
+            OutlinedButton(
+                enabled = settings.adhanSelections.containsKey(prayer),
+                onClick = { onSelection(prayer, null); editing = null },
+            ) { Text("Use phone notification sound for ${prayer.english}") }
+            tracks.filter { AdhanSelection.bind(prayer, it) != null }.forEach { track ->
+                OutlinedButton(
+                    enabled = track != current,
+                    onClick = { onSelection(prayer, track); editing = null },
+                ) { Text(if (track == current) "${track.name} (saved)" else "Save ${track.name} for ${prayer.english}") }
+            }
+        }
+    }
 }
