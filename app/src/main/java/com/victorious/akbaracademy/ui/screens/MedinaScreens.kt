@@ -180,7 +180,7 @@ fun SadlView(m: MedinaContent, vm: LearnViewModel) {
 }
 
 @Composable
-internal fun SourceCard(item: SourceItem, text: String?) {
+internal fun SourceCard(item: SourceItem, text: String?, linkToSource: Boolean = true) {
     val uri = LocalUriHandler.current
     NightCard {
         Text(item.slotLabel, color = if (item.isPending) Cyan else Muted, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
@@ -205,7 +205,7 @@ internal fun SourceCard(item: SourceItem, text: String?) {
             Text("Number: ${c.number}", color = TextBright, style = MaterialTheme.typography.bodySmall)
             Text("Edition used: ${c.edition}", color = Muted, style = MaterialTheme.typography.bodySmall)
             Text("License: ${c.license}", color = Muted, style = MaterialTheme.typography.bodySmall)
-            Text(
+            if (linkToSource) Text(
                 c.revisionUrl,
                 color = Cyan,
                 textDecoration = TextDecoration.Underline,
