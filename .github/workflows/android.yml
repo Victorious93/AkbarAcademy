@@ -17,7 +17,7 @@ jobs:
   build:
     name: Build debug APK and unit tests
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
@@ -31,11 +31,38 @@ jobs:
       - name: Build and test
         run: ./gradlew --no-daemon assembleDebug testDebugUnitTest
 
+      - name: Enable KVM on the disposable runner
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Verify the exact debug APK on Android 35
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          emulator-options: -no-window -no-snapshot -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: python3 scripts/android-smoke.py app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Record APK checksum and tested source revision
+        working-directory: app/build/outputs/apk/debug
+        run: |
+          sha256sum app-debug.apk > SHA256SUMS
+          git rev-parse HEAD > SOURCE_COMMIT
+
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
           name: akbar-academy-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/debug/SHA256SUMS
+            app/build/outputs/apk/debug/SOURCE_COMMIT
           retention-days: 14
 
       - name: Upload test reports
