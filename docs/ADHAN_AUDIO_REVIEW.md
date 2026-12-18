@@ -54,7 +54,7 @@ An opt-in is pinned to the prayer, recording ID and exact packaged checksum. Rep
 
 Both still require a review of the complete words and Fajr classification. The Malmö Fajr video is a YouTube import, the Marrakech dawn field recording is noncommercial-only, and the two Mahfoudou entries discuss the adhan rather than establishing a usable complete recitation. None is a substitute for a cleared Fajr option.
 
-For a future Android sound route, `AdhanSoundIdentity` builds a canonical versioned content URI from the exact catalog ID and digest. It must be resolved only against the verified packaged catalog. There is no registered provider yet. Android's notification channel tests must show that the system can read the sound after restart and that existing mute, channel settings and DND remain in effect. Installing this draft does not add a notification channel or change alerts.
+For a future Android sound route, `AdhanSoundIdentity` builds a canonical versioned content URI from the exact catalog ID and digest. It must be resolved only against the verified packaged catalog. The provider is registered but not used by alerts. Android's notification channel tests must show that the system can read the sound after restart and that existing mute, channel settings and DND remain in effect. Installing this draft does not add a notification channel or change alerts.
 
 ### Fajr screening leads
 
@@ -64,3 +64,5 @@ For a future Android sound route, `AdhanSoundIdentity` builds a canonical versio
 ### Prayer-specific selection in the draft
 
 Both a Fajr recording and a standard recording are required in the same five-track catalog. Settings shows no preview or preferences unless every packaged recording verifies. With a verified catalog, users can preview tracks independently of saving a preference, choose a compatible recording for each of the five prayers, or reset that preference. Selecting or previewing does not change the current Android sound. Delivery, mute behavior, and physical-device playback remain separate acceptance gates.
+
+The non-exported sound provider accepts read-only access to canonical versioned URIs for checksum-verified recordings only. No sound grant is issued in this draft; the manifest restricts possible future grants to the versioned sound route. The provider and Settings share the same immutable catalog validation. The synthetic descriptor test uses non-audio fixtures; it does not prove that a notification channel can play or keep a sound over reboot.

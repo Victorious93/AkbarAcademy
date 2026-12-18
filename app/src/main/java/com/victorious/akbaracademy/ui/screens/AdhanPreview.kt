@@ -15,7 +15,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
-import com.victorious.akbaracademy.alerts.AdhanCatalog
+import com.victorious.akbaracademy.alerts.PackagedAdhanCatalog
 import com.victorious.akbaracademy.alerts.AdhanTrack
 import com.victorious.akbaracademy.alerts.AdhanSelection
 import com.victorious.akbaracademy.data.AppSettings
@@ -32,14 +32,7 @@ internal fun AdhanPreviewOptions(
 ) {
     val assets = LocalContext.current.assets
     val tracks by produceState(emptyList<AdhanTrack>(), assets) {
-        value = withContext(Dispatchers.IO) {
-            runCatching {
-                val lines = assets.open(AdhanCatalog.ASSET).bufferedReader().use { it.readLines() }
-                AdhanCatalog.parse(lines).takeIf { entries ->
-                    entries.all { track -> assets.open(track.assetPath).use(track::matches) }
-                }.orEmpty()
-            }.getOrDefault(emptyList())
-        }
+        value = withContext(Dispatchers.IO) { PackagedAdhanCatalog.load(assets) }
     }
     var player by remember { mutableStateOf<MediaPlayer?>(null) }
     var playing by remember { mutableStateOf<String?>(null) }
