@@ -51,9 +51,24 @@ def main(apk):
     adb("shell", "input", "text", "02108")
     find("ZIP 02108 area found. This uses an approximate point, not your address.")
     adb("shell", "input", "keyevent", "4")  # Dismiss only the numeric keyboard.
+    # Synthetic I/O failure: keep settings readable while preventing DataStore's
+    # atomic write from creating a temp file. Only the disposable emulator is used.
+    adb("shell", "run-as", PACKAGE, "mkdir", "-p", "files/datastore")
+    adb("shell", "run-as", PACKAGE, "chmod", "500", "files/datastore")
+    try:
+        adb("shell", "input", "tap", *find("Use this ZIP"))
+        find("Could not save this ZIP. Your previous location was not changed.")
+        find("ZIP 02108 area found. This uses an approximate point, not your address.")
+    finally:
+        adb("shell", "run-as", PACKAGE, "chmod", "700", "files/datastore")
     adb("shell", "input", "tap", *find("Use this ZIP"))
     find("U.S. ZIP 02108")
-    print("Verified offline lookup and save for ZIP 02108.")
+    adb("shell", "am", "force-stop", PACKAGE)
+    adb("shell", "am", "start", "-W", "-n", PACKAGE + "/.MainActivity")
+    find("Akbar Academy")
+    adb("shell", "input", "tap", *find("Settings"))
+    find("U.S. ZIP 02108")
+    print("Verified ZIP save failure, successful retry, and persistence after restart.")
     adb("shell", "input", "tap", *find("Learn"))
     adb("shell", "input", "tap", *find("Open prayer guide"))
     find("‹ Back to Learn")
