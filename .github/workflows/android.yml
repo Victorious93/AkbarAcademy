@@ -62,8 +62,9 @@ jobs:
             python3 scripts/android-smoke.py app/build/outputs/apk/debug/app-debug.apk &&
             python3 scripts/android-adhan-preference-smoke.py smoke "$AKBAR_FIXTURE_APK" app/build/outputs/apk/debug/app-debug.apk &&
             adb -e install -r "$AKBAR_FIXTURE_TEST_APK" &&
-            adb -e shell am instrument -w com.victorious.akbaracademy.test/com.victorious.akbaracademy.AdhanProviderSmoke |
-            grep -F "Verified strict adhan fixture descriptor access."
+            (result="$(adb -e shell am instrument -w com.victorious.akbaracademy.test/com.victorious.akbaracademy.AdhanProviderSmoke 2>&1)";
+            code=$?; printf '%s\n' "$result";
+            [ "$code" -eq 0 ] && printf '%s\n' "$result" | grep -F "Verified strict adhan fixture descriptor access.")
 
       - name: Record APK checksum and tested source revision
         working-directory: app/build/outputs/apk/debug
