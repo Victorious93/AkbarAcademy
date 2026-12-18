@@ -1,4 +1,5 @@
 """Exercise the offline screens on the disposable Android CI emulator."""
+import datetime
 import re
 import subprocess
 import sys
@@ -37,7 +38,77 @@ def find(label):
     raise AssertionError(f"Akbar Academy did not render {label!r}; app labels: {sorted(visible)}")
 
 
+def fajr_clock():
+    adb("shell", "uiautomator", "dump", "/sdcard/akbar-zone-smoke.xml")
+    root = ET.fromstring(adb("shell", "cat", "/sdcard/akbar-zone-smoke.xml"))
+    rows = []
+    for node in root.iter("node"):
+        if node.get("package") != PACKAGE:
+            continue
+        bounds = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds", ""))
+        if bounds:
+            x, y, x2, y2 = map(int, bounds.groups())
+            if x < x2 and y < y2:
+                rows.append((node.get("text", ""), x, (y + y2) / 2))
+    name = next(((x, y) for label, x, y in rows if label == "Fajr"), None)
+    if name is None:
+        return None
+    for label, x, y in rows:
+        if x > name[0] and abs(y - name[1]) <= 15:
+            clock = re.fullmatch(r"(\d{1,2}):(\d{2})(?:\s*([AaPp][Mm]))?", label.strip())
+            if clock:
+                hour, minute, period = clock.groups()
+                hours = int(hour)
+                if period:
+                    hours = hours % 12 + (12 if period.lower() == "pm" else 0)
+                return hours * 60 + int(minute)
+    return None
+
+
+def verify_foreground_timezone():
+    # Both zones must share the same civil date, so a date change cannot refresh
+    # a cached prayer calculation on its own. No alarm is triggered by this test.
+    utc_hour = datetime.datetime.now(datetime.timezone.utc).hour
+    offset = -1 if utc_hour >= 12 else 1
+    zone = "Etc/GMT+1" if offset == -1 else "Etc/GMT-1"
+    find("Today")
+    adb("shell", "input", "tap", *find("Today"))
+    display = re.search(r"(\d+)x(\d+)", adb("shell", "wm", "size"))
+    width, height = map(int, display.groups())
+    adb("shell", "input", "swipe", str(width // 2), str(height * 2 // 3),
+        str(width // 2), str(height // 3), "500")
+    find("Fajr")
+    before = fajr_clock()
+    assert before is not None, "Could not read the visible Fajr row before changing zones."
+    adb("shell", "cmd", "alarm", "set-timezone", zone)
+    assert adb("shell", "getprop", "persist.sys.timezone").strip() == zone, "Emulator zone did not change."
+    expected = (before + offset * 60) % (24 * 60)
+    deadline = time.monotonic() + 50
+    after = None
+    while time.monotonic() < deadline:
+        try:
+            after = fajr_clock()
+        except (ET.ParseError, subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            continue
+        if after == expected:
+            print("Verified Today refreshes Fajr after the phone time zone changes.")
+            return
+        time.sleep(1)
+    raise AssertionError(f"Fajr did not follow the phone time zone: before={before}, after={after}, expected={expected}.")
+
+
 def main(apk):
+    old_zone = adb("shell", "getprop", "persist.sys.timezone").strip()
+    try:
+        adb("shell", "cmd", "alarm", "set-timezone", "Etc/UTC")
+        assert adb("shell", "getprop", "persist.sys.timezone").strip() == "Etc/UTC"
+        verify_app(apk)
+    finally:
+        if old_zone:
+            adb("shell", "cmd", "alarm", "set-timezone", old_zone)
+
+
+def verify_app(apk):
     with zipfile.ZipFile(apk) as archive:
         with archive.open("assets/location/us-zcta-2025.zcta") as asset:
             if asset.read(2) != b"\x1f\x8b":
@@ -72,6 +143,7 @@ def main(apk):
     adb("shell", "input", "tap", *find("Settings"))
     find("U.S. ZIP 02108")
     print("Verified ZIP save failure, successful retry, and persistence after restart.")
+    verify_foreground_timezone()
     adb("shell", "input", "tap", *find("Learn"))
     adb("shell", "input", "tap", *find("Open prayer guide"))
     find("‹ Back to Learn")
