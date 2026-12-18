@@ -26,4 +26,12 @@ Exclude YouTube reuploads with no direct chain of rights, excerpts, synthetic vo
 
 ## Preview implementation
 
-The preview reads a release-controlled `adhan/catalog.tsv` asset with exactly five tab-separated rows (ID, display title, credit, SPDX license, packaged SHA-256). Each ID maps to `adhan/<id>.ogg`. Invalid, duplicate or missing tracks hide the whole catalog. Tests use synthetic metadata and bytes; no tracks are included in this draft. Later sound routing must be implemented and verified independently; preview is not an alarm assignment.
+The preview reads a release-controlled `adhan/catalog.tsv` asset with exactly five tab-separated rows (ID, display title, credit, SPDX license, packaged SHA-256, `STANDARD` or `FAJR`). Each ID maps to `adhan/<id>.ogg`. Invalid, duplicate or missing tracks hide the whole catalog. Tests use synthetic metadata and bytes; no tracks are included in this draft. Later sound routing must be implemented and verified independently; preview is not an alarm assignment.
+
+## Routing safety
+
+A recording's type must be reviewed before inclusion. Fajr only accepts a Fajr recording, and the other four prayers only accept a standard recording. The pure routing rule refuses advance alerts, sunrise, disabled alerts, or a missing explicit choice. The receiver and Android sound channel are **not wired** by this change. Do not use a full recording for reminders, replay a missed call, or programmatically raise notification volume or bypass Do Not Disturb.
+
+## Source review checkpoint
+
+Commons file history confirms original uploader declarations for Aishatu98 (15 July 2026, 21:28 UTC) and Adam-synagda (1 May 2022, 21:40 UTC), both CC0. These are strong shortlist candidates, but the pages do not classify Fajr or verify completeness. The original ejaz215 Freesound page could not be verified in this check; the Commons copy alone is not used for release clearance. No audio is cleared by this checkpoint.

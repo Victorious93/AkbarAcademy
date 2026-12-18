@@ -3,12 +3,15 @@ package com.victorious.akbaracademy.alerts
 import java.io.InputStream
 import java.security.MessageDigest
 
+internal enum class AdhanKind { STANDARD, FAJR }
+
 internal data class AdhanTrack(
     val id: String,
     val name: String,
     val credit: String,
     val license: String,
     val sha256: String,
+    val kind: AdhanKind,
 ) {
     val assetPath get() = "adhan/$id.ogg"
 
@@ -42,12 +45,13 @@ internal object AdhanCatalog {
         if (lines.size != 5) return emptyList()
         val tracks = lines.map { line ->
             val fields = line.split('\t')
-            if (fields.size != 5) return emptyList()
+            if (fields.size != 6) return emptyList()
             val (id, name, credit, license, sha256) = fields
             if (!slug.matches(id) || name.isBlank() || name.length > 80 ||
                 credit.isBlank() || credit.length > 160 || license !in licenses || !digest.matches(sha256)
             ) return emptyList()
-            AdhanTrack(id, name, credit, license, sha256)
+            val kind = AdhanKind.entries.firstOrNull { it.name == fields[5] } ?: return emptyList()
+            AdhanTrack(id, name, credit, license, sha256, kind)
         }
         if (tracks.map { it.id }.toSet().size != 5 || tracks.map { it.sha256 }.toSet().size != 5 ||
             tracks.map { it.name.lowercase() }.toSet().size != 5
