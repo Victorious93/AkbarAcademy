@@ -23,3 +23,7 @@ Exclude YouTube reuploads with no direct chain of rights, excerpts, synthetic vo
 - Select by prayer; preserve existing schedules and Android user notification settings. Do not play a full recording for advance reminders, sunrise, disabled alerts, or refused notification permissions. Do not request bypass of Do Not Disturb.
 - Avoid unstable numeric resource URLs for saved channel sounds. Confirm the implementation respects Android settings after reboot and an app update. A preview playing does not prove alarm playback.
 - Test lockscreen, reboot, revoked permission, overlapping preview/alert, and advance-vs-prayer separation. Do not describe a public release as ready until recording review and real-phone checks are complete.
+
+## Preview implementation
+
+The preview reads a release-controlled `adhan/catalog.tsv` asset with exactly five tab-separated rows (ID, display title, credit, SPDX license, packaged SHA-256). Each ID maps to `adhan/<id>.ogg`. Invalid, duplicate or missing tracks hide the whole catalog. Tests use synthetic metadata and bytes; no tracks are included in this draft. Later sound routing must be implemented and verified independently; preview is not an alarm assignment.

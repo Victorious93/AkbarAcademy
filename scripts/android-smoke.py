@@ -4,6 +4,7 @@ import subprocess
 import sys
 import time
 import xml.etree.ElementTree as ET
+import zipfile
 
 PACKAGE = "com.victorious.akbaracademy"
 
@@ -37,9 +38,22 @@ def find(label):
 
 
 def main(apk):
+    with zipfile.ZipFile(apk) as archive:
+        with archive.open("assets/location/us-zcta-2025.zcta") as asset:
+            if asset.read(2) != b"\x1f\x8b":
+                raise AssertionError("The APK ZIP index is missing its gzip header.")
     adb("install", apk)
     adb("shell", "am", "start", "-W", "-n", PACKAGE + "/.MainActivity")
     find("Akbar Academy")
+    adb("shell", "input", "tap", *find("Settings"))
+    adb("shell", "input", "tap", *find("Enter U.S. ZIP code"))
+    adb("shell", "input", "tap", *find("5-digit U.S. ZIP code"))
+    adb("shell", "input", "text", "02108")
+    find("ZIP 02108 area found. This uses an approximate point, not your address.")
+    adb("shell", "input", "keyevent", "4")  # Dismiss only the numeric keyboard.
+    adb("shell", "input", "tap", *find("Use this ZIP"))
+    find("U.S. ZIP 02108")
+    print("Verified offline lookup and save for ZIP 02108.")
     adb("shell", "input", "tap", *find("Learn"))
     adb("shell", "input", "tap", *find("Open prayer guide"))
     find("‹ Back to Learn")

@@ -30,7 +30,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -102,7 +101,7 @@ fun PrayerGuideScreen(book: QuranBook?, medina: MedinaContent?, onExit: () -> Un
             item {
                 NightCard {
                     SectionTitle("Study outline")
-                    Text("Choose a lesson below. The in-app guide is not a complete prayer instruction manual yet. A qualified Maliki teacher must author and approve the instructions and illustrations before they are published.", color = Cyan)
+                    Text("Choose a prayer or study topic below. Study material opens here, even offline. This is an outline, not a complete how-to guide; the step-by-step instructions still need Maliki teacher review.", color = Cyan)
                 }
             }
             items(guide.modules, key = { it.id }) { entry ->
@@ -114,12 +113,12 @@ fun PrayerGuideScreen(book: QuranBook?, medina: MedinaContent?, onExit: () -> Un
                     OutlinedButton(onClick = { moduleId = entry.id; step = null }) { Text("Browse topics", color = Cyan) }
                 }
             }
-            item { SectionTitle("Read the original references") }
+            item { SectionTitle("Source citations") }
             items(guide.sources, key = { it.id }) { ReferenceCard(it) }
         } else if (topic == null) {
             item {
                 Text("Choose a topic to study. This index does not specify prayer order.", color = Cyan)
-                PrayerReading(module.id, guide.sources.first { it.id == "risala" })
+                PrayerReading(module.id)
             }
             items(module.topics, key = { it }) { id ->
                 val t = guide.topic(id)
@@ -166,15 +165,8 @@ fun PrayerGuideScreen(book: QuranBook?, medina: MedinaContent?, onExit: () -> Un
 
 @Composable
 private fun ReferenceCard(reference: PrayerGuideReference) {
-    val uriHandler = LocalUriHandler.current
-    var failed by rememberSaveable(reference.id) { mutableStateOf(false) }
     NightCard {
         SectionTitle(reference.title)
         Text(reference.detail, color = TextBright)
-        Text("Opens an external browser; internet required.", color = Muted, style = MaterialTheme.typography.bodySmall)
-        OutlinedButton(onClick = {
-            failed = runCatching { uriHandler.openUri(reference.url) }.isFailure
-        }) { Text("Read source", color = Cyan) }
-        if (failed) Text("No browser could open this source.", color = Cyan)
     }
 }

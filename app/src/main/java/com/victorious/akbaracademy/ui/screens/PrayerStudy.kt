@@ -5,7 +5,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -14,18 +13,12 @@ import com.victorious.akbaracademy.quran.QuranBook
 import com.victorious.akbaracademy.ui.theme.*
 
 @Composable
-internal fun PrayerReading(id: String, source: PrayerGuideReference) {
+internal fun PrayerReading(id: String) {
     val section = PrayerStudy.chapters[id] ?: return
-    val handler = LocalUriHandler.current
-    var failed by rememberSaveable(id) { mutableStateOf(false) }
     NightCard {
         SectionTitle("Al-Risala · §${section.first}")
         Text(section.second, color = TextBright)
-        Text("Aisha Bewley translation • opens in your browser. Find §${section.first} if the browser opens at the top.", color = Muted)
-        OutlinedButton(onClick = {
-            failed = runCatching { handler.openUri(source.url + "#:~:text=" + section.first) }.isFailure
-        }) { Text("Read this section", color = Cyan) }
-        if (failed) Text("Could not open the browser.", color = Cyan)
+        Text("Reading reference: Aisha Bewley translation. The full translation is not included.", color = Muted)
     }
 }
 
@@ -46,7 +39,7 @@ internal fun StudyMaterial(id: String, book: QuranBook?, medina: MedinaContent?)
         reports.forEach { ref ->
             val source = medina?.sources?.get(ref)
             val text = medina?.texts?.get(ref)
-            if (source != null && text != null) SourceCard(source.copy(note = null), text)
+            if (source != null && text != null) SourceCard(source.copy(note = null), text, linkToSource = false)
             else Text("Arabic report unavailable. Check the Medina guide.", color = Cyan)
         }
     }

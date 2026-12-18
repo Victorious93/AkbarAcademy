@@ -49,11 +49,20 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             val loc = DeviceLocation.current(getApplication())
             _locating.value = false
             if (loc == null) {
-                _message.value = "Could not get your location. Check that location is on, or enter it by hand."
+                _message.value = "No recent location fix. Your saved location was not changed. Check Android Location or try outdoors."
             } else {
                 repo.setLocation(loc.latitude, loc.longitude, LocationSource.DEVICE)
-                _message.value = "Location saved on this phone."
+                val accuracy = if (loc.accuracy <= 100f) "within about ${loc.accuracy.toInt().coerceAtLeast(1)} m" else "within about %.1f km".format(loc.accuracy / 1000f)
+                _message.value = "Location saved on this phone ($accuracy)."
             }
+        }
+    }
+
+    internal fun setZipLocation(place: com.victorious.akbaracademy.location.UsZipPlace) {
+        if (_locating.value) return
+        viewModelScope.launch {
+            repo.setLocation(place.latitude, place.longitude, LocationSource.US_ZIP, place.zip)
+            _message.value = "Prayer location saved for ZIP ${place.zip}."
         }
     }
 
