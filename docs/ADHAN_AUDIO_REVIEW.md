@@ -46,3 +46,17 @@ These two public originals were downloaded for review and decoded end to end wit
 | [Adam-synagda](https://upload.wikimedia.org/wikipedia/commons/b/b0/Beautiful_adhan.ogg) | 1229032 | 154.018 s | Ogg Vorbis, stereo | `35fe06b08fe80505c550c33fed8a783fa9901ddc81ac884958b4be048f5b2a79` |
 
 An opt-in is pinned to the prayer, recording ID and exact packaged checksum. Replacing a recording must not inherit a previous opt-in. The local settings schema is ready for that binding, but neither Settings nor the alarm receiver uses it yet.
+
+### Two additional originals inspected
+
+- [Aaqib Azeez recording](https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3): uploader Atcovi identifies this as their own adhan and confirms CC0 in their [December 7, 2026 Commons discussion](https://commons.wikimedia.org/wiki/User_talk:Atcovi). Use the file's CC0 dedication, not permission granted to another app. Original MP3 decodes fully (86.544 s, stereo, 1,448,294 bytes, SHA-256 `0faa59e2028bbb2f60a670b53ec89ffcf628f3c195b43fb41d9bdbc99000c1b3`). If converted to the packaged format, record both hashes and the conversion; do not change pitch or cut wording.
+- [Andrewler recording](https://commons.wikimedia.org/wiki/File:Azan.ogg): original version of September 3, 2022 at 01:36 UTC; own work, CC BY-SA 4.0. Original Ogg Vorbis decodes fully (183.484 s, stereo, 1,473,809 bytes, SHA-256 `2163ceafb8a05064a5ea5e1e0a7fac5fff958a21fcf830844d557d496b9b23c3`). Keep the creator credit and license and mark any changes.
+
+Both still require a review of the complete words and Fajr classification. The Malmö Fajr video is a YouTube import, the Marrakech dawn field recording is noncommercial-only, and the two Mahfoudou entries discuss the adhan rather than establishing a usable complete recitation. None is a substitute for a cleared Fajr option.
+
+For a future Android sound route, `AdhanSoundIdentity` builds a canonical versioned content URI from the exact catalog ID and digest. It must be resolved only against the verified packaged catalog. There is no registered provider yet. Android's notification channel tests must show that the system can read the sound after restart and that existing mute, channel settings and DND remain in effect. Installing this draft does not add a notification channel or change alerts.
+
+### Fajr screening leads
+
+- [Masmaa's morning recording in Cairo](https://www.masmaa.org/en/audio/morning-call-to-prayer-in-cairo) is marked CC0, but “morning” does not prove that the recording is a complete Fajr call. Verify provenance and wording before use.
+- [Masmaa's Almaty Fajr recording](https://www.masmaa.org/en/archive?tag=call+to+prayer) is explicitly described as starting after the call began. Exclude it from the five full recitations.
