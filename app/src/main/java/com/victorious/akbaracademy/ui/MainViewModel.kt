@@ -12,6 +12,7 @@ import com.victorious.akbaracademy.hijri.HijriCalendar
 import com.victorious.akbaracademy.location.DeviceLocation
 import com.victorious.akbaracademy.prayer.AsrSchool
 import com.victorious.akbaracademy.prayer.TimeName
+import java.io.IOException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -58,11 +59,25 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    internal fun setZipLocation(place: com.victorious.akbaracademy.location.UsZipPlace) {
-        if (_locating.value) return
+    private val _zipSaveError = MutableStateFlow<String?>(null)
+    val zipSaveError: StateFlow<String?> = _zipSaveError.asStateFlow()
+
+    fun clearZipSaveError() { _zipSaveError.value = null }
+
+    internal fun setZipLocation(place: com.victorious.akbaracademy.location.UsZipPlace, onSaved: () -> Unit) {
+        if (!_locating.compareAndSet(false, true)) return
+        clearZipSaveError()
         viewModelScope.launch {
-            repo.setLocation(place.latitude, place.longitude, LocationSource.US_ZIP, place.zip)
+            try {
+                repo.setLocation(place.latitude, place.longitude, LocationSource.US_ZIP, place.zip)
+            } catch (_: IOException) {
+                _zipSaveError.value = "Could not save this ZIP. Your previous location was not changed."
+                return@launch
+            } finally {
+                _locating.value = false
+            }
             _message.value = "Prayer location saved for ZIP ${place.zip}."
+            onSaved()
         }
     }
 
