@@ -31,6 +31,17 @@ jobs:
       - name: Build and test
         run: ./gradlew --no-daemon assembleDebug testDebugUnitTest
 
+      - name: Build a separate preference fixture APK (never uploaded)
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$(mktemp -d "$RUNNER_TEMP/akbar-preferences.XXXXXX")"
+          git archive HEAD | tar -x -C "$scratch"
+          rm -rf -- "$scratch/app/src/main/assets/adhan"
+          python3 scripts/android-adhan-preference-smoke.py fixtures "$scratch/app/src/main/assets/adhan"
+          (cd "$scratch" && ./gradlew --no-daemon assembleDebug)
+          printf 'AKBAR_FIXTURE_APK=%s\n' "$scratch/app/build/outputs/apk/debug/app-debug.apk" >> "$GITHUB_ENV"
+
       - name: Enable KVM on the disposable runner
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -46,7 +57,9 @@ jobs:
           profile: pixel_2
           emulator-options: -no-window -no-snapshot -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: python3 scripts/android-smoke.py app/build/outputs/apk/debug/app-debug.apk
+          script: >-
+            python3 scripts/android-smoke.py app/build/outputs/apk/debug/app-debug.apk &&
+            python3 scripts/android-adhan-preference-smoke.py smoke "$AKBAR_FIXTURE_APK" app/build/outputs/apk/debug/app-debug.apk
 
       - name: Record APK checksum and tested source revision
         working-directory: app/build/outputs/apk/debug
