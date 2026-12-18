@@ -95,12 +95,12 @@ fun HomeScreen(settings: AppSettings, onSetLocation: () -> Unit) {
                 ) { Text("Set location") }
             }
         } else {
-            val day = remember(lat, lon, today, settings.method, settings.school) {
+            val day = remember(lat, lon, today, zone, settings.method, settings.school) {
                 PrayerCalculator.compute(lat, lon, today, zone, settings.method, settings.school)
             }
             val next = day.nextPrayerAfter(now)
             val tomorrowFajr = if (next == null) {
-                remember(lat, lon, today, settings.method, settings.school) {
+                remember(lat, lon, today, zone, settings.method, settings.school) {
                     PrayerCalculator.compute(lat, lon, today.plusDays(1), zone, settings.method, settings.school)
                         .of(TimeName.FAJR)
                 }
