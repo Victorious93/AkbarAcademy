@@ -6,7 +6,15 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AdhanCatalogTest {
-    private val rows = (1..5).map { n -> "track$n\tVoice $n\tFixture $n\tCC0-1.0\t${n.toString().padStart(64, '0')}\tSTANDARD" }
+    private val rows = (1..5).map { n ->
+        val kind = if (n == 5) "FAJR" else "STANDARD"
+        "track$n\tVoice $n\tFixture $n\tCC0-1.0\t${n.toString().padStart(64, '0')}\t$kind"
+    }
+
+    @Test fun rejectsASetWithNoMatchingRecordingForPartOfTheDay() {
+        assertTrue(AdhanCatalog.parse(rows.map { it.replace("FAJR", "STANDARD") }).isEmpty())
+        assertTrue(AdhanCatalog.parse(rows.map { it.replace("STANDARD", "FAJR") }).isEmpty())
+    }
 
     @Test fun acceptsFiveDifferentReviewedIdsAndChecksums() {
         assertEquals("adhan/track1.ogg", AdhanCatalog.parse(rows).first().assetPath)
