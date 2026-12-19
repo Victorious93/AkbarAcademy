@@ -118,6 +118,25 @@ class MedinaContentTest {
     }
 
     @Test
+    fun sadlStudyDistinguishesEvidenceFromItsInterpretation() {
+        val study = m.sadl.intro.joinToString(" ")
+        assertTrue("Include the Maliki juristic source", study.contains("al-Mudawwana"))
+        assertTrue("Include explicit evidence for qabd", study.contains("al-Bukhari 740"))
+        assertTrue("Do not treat silence as an instruction", study.contains("does not explicitly prescribe sadl"))
+    }
+
+    @Test
+    fun amalStudyShowsItsLimitsAndPrimaryCounterpoint() {
+        val page = m.guide.pages.single { it.id == "hadith" }
+        val study = page.paragraphs.joinToString(" ")
+        assertTrue(study.contains("transmitted practice"))
+        assertTrue(study.contains("reasoned practice"))
+        assertTrue(study.contains("not a blanket rule"))
+        assertTrue("Attach al-Layth's reply to the discussion itself", "layth_reply" in page.sourceIds)
+        assertFalse(m.source("layth_reply").isPending)
+    }
+
+    @Test
     fun furtherReadingIsNotQuoted() {
         assertTrue(m.guide.furtherReadingNote.contains("Nothing from these books is quoted"))
         val authors = m.guide.furtherReading.map { it.author }
