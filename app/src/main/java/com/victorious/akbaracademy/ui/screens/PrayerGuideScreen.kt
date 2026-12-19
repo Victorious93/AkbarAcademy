@@ -4,6 +4,7 @@ import com.victorious.akbaracademy.quran.QuranBook
 import com.victorious.akbaracademy.learn.MedinaContent
 import androidx.compose.runtime.key
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -85,81 +87,111 @@ fun PrayerGuideScreen(book: QuranBook?, medina: MedinaContent?, onExit: () -> Un
 
     val selectedStep = step
     val topic = if (module != null && selectedStep != null) module.topics.getOrNull(selectedStep)?.let(guide::topic) else null
-    key(moduleId, step) {
-    LazyColumn(
-        Modifier.fillMaxSize().padding(horizontal = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        item {
+    var showReferences by rememberSaveable(moduleId, step) { mutableStateOf(false) }
+    val heading = topic?.title ?: module?.title ?: "How to pray"
+    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
+        Column(Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
             TextButton(onClick = { back() }) {
                 Text(if (moduleId == null) "‹ Back to Learn" else if (step == null) "‹ All lessons" else "‹ Lesson topics", color = Cyan)
             }
-            Text(module?.title ?: "How to pray", color = NeonGreen, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            Text("Maliki school", color = Muted)
+            Text(heading, color = NeonGreen, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(if (topic == null) "Maliki school" else module?.title.orEmpty(), color = Muted)
         }
-        if (module == null) {
-            item {
-                NightCard {
-                    SectionTitle("Study outline")
-                    Text("Choose a prayer or study topic below. Study material opens here, even offline. This is an outline, not a complete how-to guide; the step-by-step instructions still need Maliki teacher review.", color = Cyan)
-                }
-            }
-            items(guide.modules, key = { it.id }) { entry ->
-                NightCard {
-                    SectionTitle(entry.title)
-                    Text(entry.subtitle, color = TextBright)
-                    val count = entry.topics.count { guide.lesson(entry.id, it) != null }
-                    if (count > 0) Text("$count reviewed lessons", color = Muted)
-                    OutlinedButton(onClick = { moduleId = entry.id; step = null }) { Text("Browse topics", color = Cyan) }
-                }
-            }
-            item { SectionTitle("Source citations") }
-            items(guide.sources, key = { it.id }) { ReferenceCard(it) }
-        } else if (topic == null) {
-            item {
-                Text("Choose a topic to study. This index does not specify prayer order.", color = Cyan)
-                PrayerReading(module.id)
-            }
-            items(module.topics, key = { it }) { id ->
-                val t = guide.topic(id)
-                NightCard {
-                    SectionTitle(t.title)
-                    Text(t.arabic, fontFamily = AmiriQuran, fontSize = 28.sp, color = TextBright)
-                    Text(if (guide.lesson(module.id, id) == null) "Awaiting teacher's instruction" else "Lesson available", color = Muted)
-                    OutlinedButton(onClick = { step = module.topics.indexOf(id) }) { Text("Open topic", color = Cyan) }
-                }
-            }
-        } else {
-            val lesson = guide.lesson(module.id, topic.id)
-            item {
-                NightCard {
-                    SectionTitle(topic.title)
-                    Text(topic.arabic, fontFamily = AmiriQuran, fontSize = 32.sp, color = NeonGreen)
-                    if (lesson == null) {
-                        Text("Awaiting teacher's instruction", color = Cyan, fontWeight = FontWeight.SemiBold)
-                        Text("Use these study materials with a Maliki teacher.", color = TextBright)
+        key(moduleId, step) {
+            LazyColumn(
+                Modifier.weight(1f).fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                    if (module == null) {
+                        item {
+                            NightCard {
+                                SectionTitle("Choose a prayer or start with the basics")
+                                Text("Read offline. Step-by-step instructions are still awaiting Maliki teacher review.", color = Muted)
+                            }
+                        }
+                        items(guide.modules, key = { it.id }) { entry ->
+                            StudyNavigationCard(
+                                title = entry.title,
+                                subtitle = entry.subtitle,
+                                actionLabel = "Browse topics",
+                                onOpen = { moduleId = entry.id; step = null },
+                            )
+                        }
+                        item { ReferenceToggle(showReferences) { showReferences = !showReferences } }
+                        if (showReferences) items(guide.sources, key = { it.id }) { ReferenceCard(it) }
+                    } else if (topic == null) {
+                        item {
+                            Text("Choose a study topic. This list is not the order of prayer.", color = Muted)
+                        }
+                        items(module.topics, key = { it }) { id ->
+                            val t = guide.topic(id)
+                            StudyNavigationCard(
+                                title = t.title,
+                                subtitle = t.arabic,
+                                actionLabel = "Open topic",
+                                onOpen = { step = module.topics.indexOf(id) },
+                            )
+                        }
                     } else {
-                        Text(lesson.body, color = TextBright)
-                        lesson.arabicRecitation?.let { Text(it, fontFamily = AmiriQuran, fontSize = 28.sp, color = TextBright) }
-                        lesson.transliteration?.let { Text(it, color = TextBright) }
-                        Spacer(Modifier.height(8.dp))
-                        Text("Source: ${lesson.citation}", color = Cyan)
-                        Text("Author: ${lesson.author} • Reviewer: ${lesson.reviewer} • ${lesson.reviewedOn}", color = Muted)
+                        val lesson = guide.lesson(module.id, topic.id)
+                        item {
+                            NightCard {
+                                Text(topic.arabic, fontFamily = AmiriQuran, fontSize = 32.sp, color = NeonGreen)
+                                if (lesson == null) {
+                                    Text("Awaiting teacher's instruction", color = Cyan, fontWeight = FontWeight.SemiBold)
+                                    Text("Use these study materials with a Maliki teacher.", color = TextBright)
+                                } else {
+                                    Text(lesson.body, color = TextBright)
+                                    lesson.arabicRecitation?.let { Text(it, fontFamily = AmiriQuran, fontSize = 28.sp, color = TextBright) }
+                                    lesson.transliteration?.let { Text(it, color = TextBright) }
+                                    Spacer(Modifier.height(8.dp))
+                                    Text("Source: ${lesson.citation}", color = Cyan)
+                                    Text("Author: ${lesson.author} • Reviewer: ${lesson.reviewer} • ${lesson.reviewedOn}", color = Muted)
+                                }
+                            }
+                        }
+                        item {
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                                OutlinedButton(onClick = { step = selectedStep!! - 1 }, enabled = selectedStep!! > 0) { Text("Previous") }
+                                Text("${selectedStep!! + 1}/${module.topics.size}", color = Muted)
+                                OutlinedButton(onClick = { step = selectedStep!! + 1 }, enabled = selectedStep!! < module.topics.lastIndex) { Text("Next") }
+                            }
+                        }
+                        item { ReferenceToggle(showReferences) { showReferences = !showReferences } }
+                        if (showReferences) {
+                            item { PrayerReading(module.id) }
+                            items(guide.sources.filter { it.id in topic.referenceIds }, key = { it.id }) { ReferenceCard(it) }
+                        }
+                        item { StudyMaterial(topic.id, book, medina) }
                     }
-                }
+                    item { Spacer(Modifier.height(16.dp)) }
             }
-            item {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    OutlinedButton(onClick = { step = selectedStep!! - 1 }, enabled = selectedStep!! > 0) { Text("Previous") }
-                    Text("${selectedStep!! + 1}/${module.topics.size}", color = Muted)
-                    OutlinedButton(onClick = { step = selectedStep!! + 1 }, enabled = selectedStep!! < module.topics.lastIndex) { Text("Next") }
-                }
-            }
-            item { StudyMaterial(topic.id, book, medina) }
-            items(guide.sources.filter { it.id in topic.referenceIds }, key = { it.id }) { ReferenceCard(it) }
         }
-        item { Spacer(Modifier.height(16.dp)) }
     }
+}
+
+@Composable
+private fun StudyNavigationCard(
+    title: String,
+    subtitle: String,
+    actionLabel: String,
+    onOpen: () -> Unit,
+) {
+    NightCard(Modifier.clickable(onClick = onOpen, role = Role.Button, onClickLabel = actionLabel)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(title, color = TextBright, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text(subtitle, color = Muted, style = MaterialTheme.typography.bodyMedium)
+            }
+            Text("›", color = Cyan, style = MaterialTheme.typography.headlineSmall)
+        }
+    }
+}
+
+@Composable
+private fun ReferenceToggle(expanded: Boolean, onToggle: () -> Unit) {
+    OutlinedButton(onClick = onToggle, modifier = Modifier.fillMaxWidth()) {
+        Text(if (expanded) "Hide sources and reading references" else "Sources and reading references", color = Cyan)
     }
 }
 
