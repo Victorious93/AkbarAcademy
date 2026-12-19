@@ -209,9 +209,35 @@ def verify_app(apk):
     adb("shell", "input", "tap", *find("Learn"))
     adb("shell", "input", "tap", *find("Open prayer guide"))
     find("‹ Back to Learn")
-    find("Browse topics")
-    print("Verified Today → Learn → Maliki prayer study outline.")
+    failures = []
+    try:
+        # Tap the title, not the small button: the whole card should navigate.
+        adb("shell", "input", "tap", *find("Before prayer and core movements"))
+        find("‹ All lessons")
+        adb("shell", "input", "tap", *find("Preparation"))
+        find("‹ Lesson topics")
+        find("Sources and reading references")
+        adb("shell", "input", "tap", *find("Next"))
+        find("Intention")
+        adb("shell", "input", "tap", *find("‹ Lesson topics"))
+        find("Preparation")
+        print("Verified full-card navigation and back through offline prayer study.")
+    except AssertionError as error:
+        failures.append(f"Prayer study: {error}")
+    try:
+        adb("shell", "input", "tap", *find("Quran"))
+        adb("shell", "input", "tap", *find("Al-Faatiha"))
+        adb("shell", "input", "tap", *find("Show English"))
+        find("Hide English")
+        adb("shell", "input", "tap", *find("Aa"))
+        find("Show English under every ayah")
+        print("Verified clear English translation controls in the Quran reader.")
+    except AssertionError as error:
+        failures.append(f"Quran reader: {error}")
+    if failures:
+        raise AssertionError("\n".join(failures))
     verify_alarm_permission_recovery()
+
     adb("shell", "am", "start", "-W", "-n", PACKAGE + "/.MainActivity")
     adb("shell", "input", "tap", *find("Learn"))
     adb("shell", "input", "tap", *find("Practice surahs"))

@@ -140,7 +140,7 @@ private fun SurahList(book: QuranBook, prefs: QuranPrefs, onOpen: (surah: Int, a
         item {
             Text("Quran", color = NeonGreen, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
             Text(
-                "Hafs, Uthmani script, with Pickthall's English. Works offline.",
+                "Hafs, Uthmani script, with an English translation. Works offline.",
                 color = Muted,
                 style = MaterialTheme.typography.bodyMedium,
             )
@@ -257,7 +257,7 @@ private fun SurahReader(
                     ),
                 )
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Show Pickthall English under every ayah", color = TextBright, modifier = Modifier.weight(1f))
+                    Text("Show English under every ayah", color = TextBright, modifier = Modifier.weight(1f))
                     Switch(
                         checked = prefs.showAllTranslations,
                         onCheckedChange = { vm.setShowAll(it) },
@@ -353,7 +353,7 @@ private fun AyahItem(ayah: AyahView, sizeSp: Float, showEnglish: Boolean, canTog
             Spacer(Modifier.weight(1f))
             if (canToggle) {
                 TextButton(onClick = onToggle) {
-                    Text(if (showEnglish) "Hide Pickthall" else "Pickthall", color = Cyan)
+                    Text(if (showEnglish) "Hide English" else "Show English", color = Cyan)
                 }
             }
         }
