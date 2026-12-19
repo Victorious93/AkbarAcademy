@@ -28,6 +28,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.victorious.akbaracademy.data.AppSettings
+import com.victorious.akbaracademy.learn.MedinaContent
+import com.victorious.akbaracademy.quran.QuranBook
 import com.victorious.akbaracademy.hijri.HijriCalendar
 import com.victorious.akbaracademy.prayer.PrayerCalculator
 import com.victorious.akbaracademy.prayer.TimeName
@@ -47,7 +49,7 @@ private val timeFormat: DateTimeFormatter = DateTimeFormatter.ofLocalizedTime(Fo
 private val dateFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", Locale.getDefault())
 
 @Composable
-fun HomeScreen(settings: AppSettings, onSetLocation: () -> Unit) {
+fun HomeScreen(settings: AppSettings, onSetLocation: () -> Unit, book: QuranBook? = null, medina: MedinaContent? = null) {
     val zone = settings.zone
     var now by remember(zone) { mutableStateOf(ZonedDateTime.now(zone)) }
     LaunchedEffect(zone) {
@@ -121,6 +123,11 @@ fun HomeScreen(settings: AppSettings, onSetLocation: () -> Unit) {
                 Text(nextText, color = Cyan, style = MaterialTheme.typography.bodyLarge)
             }
 
+        }
+
+        DailyKnowledgeCard(today, book, medina)
+
+        if (lat != null && lon != null) {
             NightCard {
                 SectionTitle("How these are calculated")
                 Text("Method: ${settings.method.displayName()}", color = TextBright, style = MaterialTheme.typography.bodyMedium)
