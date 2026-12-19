@@ -32,6 +32,13 @@
             </intent-filter>
         </activity>
 
+        <provider
+            android:name=".alerts.AdhanSoundProvider"
+            android:authorities="com.victorious.akbaracademy.adhan"
+            android:exported="false">
+            <grant-uri-permission android:pathPrefix="/v1/" />
+        </provider>
+
         <receiver
             android:name=".alerts.PrayerAlarmReceiver"
             android:exported="false" />

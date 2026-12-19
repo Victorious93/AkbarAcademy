@@ -389,6 +389,7 @@ private fun AlertsCard(settings: AppSettings, vm: MainViewModel) {
             }
         }
         Spacer(Modifier.height(12.dp))
+        AdhanPreviewOptions(settings, vm::setAdhanSelection)
         SectionTitle("Advance reminder")
         Text("Extra notice before enabled prayers, excluding sunrise. Battery saving may delay or skip this notice. Prayer-time alerts stay on.", color = Muted)
         com.victorious.akbaracademy.prayer.AlertPlanner.leads.forEach { minutes ->

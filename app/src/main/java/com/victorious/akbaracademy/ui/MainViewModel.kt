@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.batoulapps.adhan2.CalculationMethod
 import com.victorious.akbaracademy.alerts.AlertScheduler
+import com.victorious.akbaracademy.alerts.AdhanTrack
 import com.victorious.akbaracademy.data.AppSettings
 import com.victorious.akbaracademy.data.LocationSource
 import com.victorious.akbaracademy.data.SettingsRepository
@@ -100,6 +101,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun setCustomChannel(name: TimeName, enabled: Boolean) {
         viewModelScope.launch { repo.setCustomChannel(name, enabled) }
     }
+    internal fun setAdhanSelection(prayer: TimeName, track: AdhanTrack?) {
+        viewModelScope.launch { repo.setAdhanSelection(prayer, track) }
+    }
+
     fun setAdvance(minutes: Int) { viewModelScope.launch { repo.setAdvance(minutes) } }
     fun setAlertEnabled(name: TimeName, enabled: Boolean) { viewModelScope.launch { repo.setAlertEnabled(name, enabled) } }
     fun setHijriOffset(offset: Int) {
