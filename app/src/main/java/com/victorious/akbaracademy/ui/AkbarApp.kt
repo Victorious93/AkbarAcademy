@@ -95,7 +95,12 @@ fun AkbarApp(vm: MainViewModel = viewModel(), quranVm: QuranViewModel = viewMode
                 CircularProgressIndicator(color = Cyan, modifier = Modifier.align(Alignment.Center))
             } else {
                 when (tab) {
-                    Tab.TODAY -> HomeScreen(s, onSetLocation = { tab = Tab.SETTINGS })
+                    Tab.TODAY -> HomeScreen(
+                        s,
+                        onSetLocation = { tab = Tab.SETTINGS },
+                        book = quranVm.book.collectAsStateWithLifecycle().value,
+                        medina = learnVm.medina.collectAsStateWithLifecycle().value,
+                    )
                     Tab.QURAN -> QuranScreen(quranVm)
                     Tab.LEARN -> LearnScreen(learnVm, quranVm.book.collectAsStateWithLifecycle().value)
                     Tab.QIBLA -> QiblaScreen(s, onSetLocation = { tab = Tab.SETTINGS })
