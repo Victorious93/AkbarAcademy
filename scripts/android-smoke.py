@@ -247,6 +247,17 @@ def verify_app(apk):
         raise AssertionError("\n".join(failures))
     verify_alarm_permission_recovery()
 
+    adb("shell", "am", "start", "-W", "-n", PACKAGE + "/.MainActivity")
+    adb("shell", "input", "tap", *find("Learn"))
+    adb("shell", "input", "tap", *find("Practice surahs"))
+    adb("shell", "input", "tap", *find("Al-Fatihah"))
+    find("Ayah 1 of 7")
+    adb("shell", "input", "tap", *find("Next ayah"))
+    find("Ayah 2 of 7")
+    adb("shell", "input", "tap", *find("Previous ayah"))
+    find("Ayah 1 of 7")
+    print("Verified offline Learn surah practice and verse navigation.")
+
 
 if __name__ == "__main__":
     main(sys.argv[1])

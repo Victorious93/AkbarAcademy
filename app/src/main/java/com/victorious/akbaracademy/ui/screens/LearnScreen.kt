@@ -83,6 +83,11 @@ fun LearnScreen(vm: LearnViewModel, quranBook: QuranBook?) {
 
     var showIbnAshir by rememberSaveable { mutableStateOf(false) }
     var showPrayerGuide by rememberSaveable { mutableStateOf(false) }
+    var showSurahPractice by rememberSaveable { mutableStateOf(false) }
+    if (showSurahPractice) {
+        SurahPracticeScreen(quranBook, onExit = { showSurahPractice = false })
+        return
+    }
     if (showPrayerGuide) {
         PrayerGuideScreen(quranBook, medina, onExit = { showPrayerGuide = false })
         return
@@ -99,7 +104,7 @@ fun LearnScreen(vm: LearnViewModel, quranBook: QuranBook?) {
             CircularProgressIndicator(color = Cyan)
         }
         else -> when (val p = page) {
-            LearnPage.Hub -> Hub(c, progress, vm, medina != null, medinaError, onOpenIbnAshir = { showIbnAshir = true }, onOpenPrayerGuide = { showPrayerGuide = true })
+            LearnPage.Hub -> Hub(c, progress, vm, medina != null, medinaError, onOpenIbnAshir = { showIbnAshir = true }, onOpenPrayerGuide = { showPrayerGuide = true }, onOpenSurahPractice = { showSurahPractice = true })
             LearnPage.MedinaGuide -> medina?.let { MedinaGuideView(it, vm) } ?: vm.openHub()
             is LearnPage.MedinaTopic -> medina?.let { MedinaTopicView(it, p.id, vm) } ?: vm.openHub()
             LearnPage.Sadl -> medina?.let { SadlView(it, vm) } ?: vm.openHub()
@@ -113,7 +118,7 @@ fun LearnScreen(vm: LearnViewModel, quranBook: QuranBook?) {
 }
 
 @Composable
-private fun Hub(content: LearnContent, progress: Map<Int, UnitProgress>, vm: LearnViewModel, medinaReady: Boolean, medinaError: String?, onOpenIbnAshir: () -> Unit, onOpenPrayerGuide: () -> Unit) {
+private fun Hub(content: LearnContent, progress: Map<Int, UnitProgress>, vm: LearnViewModel, medinaReady: Boolean, medinaError: String?, onOpenIbnAshir: () -> Unit, onOpenPrayerGuide: () -> Unit, onOpenSurahPractice: () -> Unit) {
     LazyColumn(
         Modifier.fillMaxSize().padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -136,6 +141,7 @@ private fun Hub(content: LearnContent, progress: Map<Int, UnitProgress>, vm: Lea
             }
         }
         item { PrayerGuideEntryCard(onOpen = onOpenPrayerGuide) }
+        item { OutlinedButton(onClick = onOpenSurahPractice, modifier = Modifier.fillMaxWidth()) { Text("Practice surahs") } }
         items(content.headers) { h -> UnitCard(h, progress[h.id] ?: UnitProgress(), vm) }
         item {
             MedinaHubCard(vm, medinaReady)
