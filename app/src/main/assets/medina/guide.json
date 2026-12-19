@@ -33,12 +33,15 @@
       "id": "hadith",
       "title": "'Amal and hadith reports",
       "label": "Draft, teacher review pending, not a ruling",
-      "sourceIds": [],
+      "sourceIds": [
+        "layth_reply"
+      ],
       "paragraphs": [
         "A hadith report tells what the Prophet ﷺ said or did, passed on through a named chain of people. A report that comes through only one or a few people at each step is called khabar al-wahid.",
         "Most of the time there is no conflict: the practice of Medina and the reports agree, and the Muwatta puts them side by side.",
-        "Maliki scholars discuss what to do when a single-narrator report and the settled practice of Medina seem to differ. Many Maliki writers explain that Malik gave weight to the practice in such cases, because they saw the practice itself as a living transmission from the Prophet ﷺ.",
-        "This was debated in Malik's own time and after. Al-Layth ibn Sa'd, and later al-Shafi'i, questioned parts of this approach, and the other schools weigh these sources differently. A teacher can explain the details."
+        "Qadi 'Iyad discusses two kinds of Medinan practice in Tartib al-Madarik. Publicly transmitted practice (naqli) is something people in Medina received and passed down openly across generations, such as the customary prophetic measures. Reasoned practice (ijtihadi) is a judgment reached by scholars. A custom did not count as transmitted merely because it was widespread.",
+        "When reconciliation was not possible, some Maliki jurists gave established transmitted practice greater weight than an individual report in particular cases, because they treated the practice as another form of evidence about the Sunnah. Maliki scholars disputed how much weight to give reasoned practice. This is not a blanket rule that 'amal overrides Hadith.",
+        "Al-Layth ibn Sa'd's reply to Malik, attached below in Arabic, provides a primary counterpoint: early authorities also taught in places outside Medina, and authorities in Medina themselves did not always agree. A qualified teacher can explain how scholars judge whether a claimed practice was transmitted and whether the evidence really conflicts."
       ]
     },
     {
