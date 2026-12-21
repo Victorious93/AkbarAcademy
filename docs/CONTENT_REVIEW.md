@@ -473,7 +473,7 @@ AI-written notes on included items (shown with the label):
 
 **Status: framework only. The Arabic text is pending a cleared source.**
 
-Decision (Dec 14, 2026, picked by Chief of Staff for Don): show the Arabic matn only (public domain, source credited),
+Decision (Dec 14, 2026, picked by Chief of Staff for Victorious): show the Arabic matn only (public domain, source credited),
 plus a word list that is vocabulary only, with no rulings. Every English explanation slot shows
 "awaiting teacher's explanation" until a qualified Maliki teacher writes it. No AI English summaries of fiqh are written.
 
