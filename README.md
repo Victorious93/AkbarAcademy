@@ -61,3 +61,7 @@ The debug APK is written to `app/build/outputs/apk/debug/`. CI (GitHub Actions) 
 ## License
 
 App code: Apache License 2.0 (see `LICENSE`). Third-party pieces: see `CREDITS.md`.
+
+## Security checks
+
+`.github/workflows/security-scan.yml` scans for committed secrets (gitleaks, full git history) and known-vulnerable dependencies (osv-scanner, plus direct Gradle dependencies) on every pull request, on pushes to `main` and weekly. It is report-only: findings show as warnings and in the run summary, with secret values redacted, and never block a merge.
